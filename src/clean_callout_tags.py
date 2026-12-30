@@ -6,7 +6,7 @@ import sys
 import yaml
 
 from pathlib import Path
-from panflute import *
+from panflute import Div, Doc, Link, Para, Span, Str, run_filter
 
 with open(Path(__file__).parent.parent / "_quarto.yml", "r") as f:
     CUSTOM_CALLOUTS = {
@@ -14,7 +14,7 @@ with open(Path(__file__).parent.parent / "_quarto.yml", "r") as f:
     }  # needs to be kept updated manually!
 
 
-def print_elem(elem):
+def print_elem(elem) -> None:
     """
     Print an element in a nice tree format to stderr.
     stdout can't be used because apparently Pandoc uses that.
@@ -37,8 +37,10 @@ def print_elem(elem):
     sys.stderr.write(indented)
 
 
-def callout_class_to_header(s):
-    # name shadowing causes issues for these because they're not tagged
+def callout_class_to_header(s) -> str:
+    """
+    Handle name shadowing for Solution and Proof because they're not tagged
+    """
     if s == "callout-soln":
         return "Solution"
     if s == "callout-pf":
@@ -47,7 +49,11 @@ def callout_class_to_header(s):
     return " ".join(c.capitalize() for c in s.split("-")[1:])
 
 
-def fix_callout(elem, doc):
+def fix_callout(elem, doc) -> None:
+    """
+    Search for callouts in order to properly give them unique labels.
+    Additionally, fix formatting in nested callouts.
+    """
     if (
         type(elem) == Div  # look at divs only
         and len(set(elem.classes) & CUSTOM_CALLOUTS) == 1  # div is a custom callout
@@ -59,18 +65,17 @@ def fix_callout(elem, doc):
             )  # Replaces the Note tag with the actual callout name
 
         if (
-            type(elem.content[-1].content[-1]) == Div
+            len(elem.content[-1].content) > 0
+            and type(elem.content[-1].content[-1]) == Div
             and len(set(elem.content[-1].content[-1].classes) & CUSTOM_CALLOUTS) == 1
         ):
             # Formatting is weird when div ends with a nested div
             elem.content[-1].content.append(Para(Str("")))
-
-        return elem
     elif type(elem) == Link and any(type(c) == Span for c in elem.content):
         elem.content = [c for c in elem.content if type(c) == Span]
 
 
-def main(doc=None):
+def main(doc=None) -> Doc | None:
     return run_filter(fix_callout, doc=doc)
 
 

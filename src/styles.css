@@ -21,3 +21,8 @@ figcaption p {
     margin-top: -15pt;
     margin-bottom: 0;
 }
+
+.kw {
+    color: maroon;
+    font-weight: bold;
+}

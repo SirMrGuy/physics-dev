@@ -2,3 +2,4 @@
 /_extensions/
 /.quarto/
 **/*.quarto_ipynb
+**/__pycache__

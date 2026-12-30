@@ -55,7 +55,7 @@ div.csl-indent {
 <script src="../../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../../">
-<link href="../../../src/qmd/formatting.html" rel="next">
+<link href="../../../src/qmd/classical-mechanics/dynamics.html" rel="next">
 <link href="../../../src/qmd/classical-mechanics/cm-part.html" rel="prev">
 <script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -239,6 +239,35 @@ div.callout-theorem.callout-style-default .callout-icon::before, div.callout-the
 }
 </style>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../../src/styles.css">
 </head>
@@ -298,6 +327,24 @@ div.callout-theorem.callout-style-default .callout-icon::before, div.callout-the
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Kinematics</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../src/qmd/classical-mechanics/dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Dynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../src/qmd/classical-mechanics/energy-momentum.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Energy and Momentum</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../src/qmd/classical-mechanics/fixed-axis-rotation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Fixed-Axis Rotation</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -345,8 +392,23 @@ div.callout-theorem.callout-style-default .callout-icon::before, div.callout-the
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#setting-the-stage" id="toc-setting-the-stage" class="nav-link active" data-scroll-target="#setting-the-stage"><span class="header-section-number">1.1</span> Setting the Stage</a>
+  <ul class="collapse">
+  <li><a href="#the-stage-space-and-time" id="toc-the-stage-space-and-time" class="nav-link" data-scroll-target="#the-stage-space-and-time"><span class="header-section-number">1.1.1</span> The Stage: Space and Time</a></li>
+  <li><a href="#the-actors-point-particles" id="toc-the-actors-point-particles" class="nav-link" data-scroll-target="#the-actors-point-particles"><span class="header-section-number">1.1.2</span> The Actors: Point Particles</a></li>
+  </ul></li>
+  <li><a href="#motion-in-one-dimension" id="toc-motion-in-one-dimension" class="nav-link" data-scroll-target="#motion-in-one-dimension"><span class="header-section-number">1.2</span> Motion in One Dimension</a></li>
+  <li><a href="#units" id="toc-units" class="nav-link" data-scroll-target="#units"><span class="header-section-number">1.3</span> Units</a></li>
+  <li><a href="#reference-frames" id="toc-reference-frames" class="nav-link" data-scroll-target="#reference-frames"><span class="header-section-number">1.4</span> Reference Frames</a></li>
+  <li><a href="#motion-in-three-dimensions" id="toc-motion-in-three-dimensions" class="nav-link" data-scroll-target="#motion-in-three-dimensions"><span class="header-section-number">1.5</span> Motion in Three Dimensions</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">1.6</span> Exercises</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -370,7 +432,737 @@ div.callout-theorem.callout-style-default .callout-icon::before, div.callout-the
 </header>
 
 
-<p>More placeholder text</p>
+<div class="epigraph-wrapper clearfix">
+  <figure class="text-end w-50 float-end figure">
+    <blockquote class="blockquote">
+      <p>I like to move it, move it</p>
+    </blockquote>
+    <hr>
+    <figcaption>
+      <p>"I Like to Move It"</p>
+      <p>Reel 2 Real (Erick Morillo)</p>
+    </figcaption>
+  </figure>
+</div>
+<p>We start with <span class="keyword">kinematics</span>, the study of the geometry of motion. In particular, we will be describing <em>how</em> objects move while setting aside for now any questions of <em>why</em> they are moving. This simplified environment will give us the tools and foundations not just for classical mechanics, but for virtually all of physics.</p>
+<section id="setting-the-stage" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="setting-the-stage"><span class="header-section-number">1.1</span> Setting the Stage</h2>
+<p>So with that, let’s actually lay out the pieces we need: where things are moving, and what’s going to be doing the moving.</p>
+<section id="the-stage-space-and-time" class="level3" data-number="1.1.1">
+<h3 data-number="1.1.1" class="anchored" data-anchor-id="the-stage-space-and-time"><span class="header-section-number">1.1.1</span> The Stage: Space and Time</h3>
+<p><span class="kw">Space</span> and <span class="kw">time</span> are surprisingly hard to define well, and unfortunately I have to say that I will not be resolving centuries of philosophy here. Nevertheless, I’m sure you already have an intuitive understanding of what space and time are,<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> and fortunately that intuition will hold for now.</p>
+<div id="nte-def-space" class="callout callout-style-default callout-definition callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Definition&nbsp;1.1: Space
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A <span class="kw">point</span> can be specified with three numbers <span class="math inline">\((x,y,z)\)</span>, each measured in units of length. The SI base unit of length is the <span class="kw">meter</span>. <span class="kw">Space</span> consists of the set of all points as <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, and <span class="math inline">\(z\)</span> vary over the real numbers.</p>
+</div>
+</div>
+<p>These points relate to each other in the way you would expect from Cartesian coordinates, and all the usual rules of geometry apply here.</p>
+<div id="nte-def-time" class="callout callout-style-default callout-definition callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Definition&nbsp;1.2: Time
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="kw">Time</span> is specified with a single real number <span class="math inline">\(t\)</span>, measured in units of time. The SI base unit of time is the <span class="kw">second</span>.</p>
+</div>
+</div>
+<div id="nte-rmk-time-def" class="callout callout-style-default callout-remark callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Remark&nbsp;1.3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Time is sometimes defined as “what a clock reads.” This is a useful definition in some situations<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> and also completely circular, because a clock is just something that measures time. I’ve opted to define it purely mathematically here, since I think worrying too much about the philosophy of what time (or space) “is” is not especially enlightening at this stage when you already know what time is.</p>
+</div>
+</div>
+<p>Time plays a special role in physics. While you can specify a point in time and space simultaneously like <span class="math inline">\((t, x, y, z)\)</span>, you should bear in mind that there’s not really a meaningful sense of distance we can define here;<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> certainly the usual Euclidean distance doesn’t make sense, since the units don’t match! In that sense, time is truly separate from space in classical mechanics. Given this privileged position, we will often express quantities as functions of time by default. For instance, we might have some quantity <span class="math inline">\(f\)</span> which takes on a value of <span class="math inline">\(f(t)\)</span> at time <span class="math inline">\(t\)</span>.</p>
+</section>
+<section id="the-actors-point-particles" class="level3" data-number="1.1.2">
+<h3 data-number="1.1.2" class="anchored" data-anchor-id="the-actors-point-particles"><span class="header-section-number">1.1.2</span> The Actors: Point Particles</h3>
+<p>For now, all of the objects we look at will be <span class="kw">point particles</span>, which exist at exactly one point in space at all times.</p>
+<div id="nte-def-position" class="callout callout-style-default callout-definition callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Definition&nbsp;1.4: Position
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The <span class="kw">position</span> of a point particle can be expressed with the vector-valued function <span class="math display">\[\mathbf{x}(t)=(x(t),y(t),z(t))\]</span></p>
+</div>
+</div>
+<p>From the perspective of kinematics, this is all of the information we need to fully specify our point particle!</p>
+<div id="nte-remark-point-particle" class="callout callout-style-default callout-remark callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Remark&nbsp;1.5
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>One note before we continue: point particles do not actually exist.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> Instead, they are a convenient idealized mathematical object that captures the essence of some real-world phenomenon. This is a common pattern in physics: reality is far too complicated to analyze all at once, so we make simplifications in the hopes that the simplified systems still represent reality well enough while being much easier to study. If this idea troubles you, then feel free to think of point particles as just being very small rather than infinitesimal.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="motion-in-one-dimension" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="motion-in-one-dimension"><span class="header-section-number">1.2</span> Motion in One Dimension</h2>
+<p>For simplicity, let’s consider the special case where <span class="math inline">\(y(t)=z(t)=0\)</span> for all <span class="math inline">\(t\)</span>.</p>
+<div id="nte-question-kinematics-1d" class="callout callout-style-default callout-question callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Question&nbsp;1.6
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Convince yourself that our point particle is moving on a line.</p>
+</div>
+</div>
+<p>To simplify our notation, we can take our last nonzero component <span class="math inline">\(x(t)\)</span> and just analyze that. So, how can we talk about how <span class="math inline">\(x\)</span> changes with <span class="math inline">\(t\)</span>?</p>
+<div id="nte-def-vel-accel-1d" class="callout callout-style-default callout-definition callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Definition&nbsp;1.7: One-dimensional velocity and acceleration
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In one dimension, the <span class="kw">velocity</span> of a particle with position x is equal to <span class="math display">\[v(t)=\frac{dx}{dt}=x'(t)=\dot{x}(t)\]</span> Likewise, the <span class="kw">acceleration</span> of a particle is equal to <span class="math display">\[a(t)=\frac{dv}{dt}=\frac{d^2x}{dt^2}=x''(t)=\ddot{x}(t)\]</span></p>
+</div>
+</div>
+<p>We can keep taking derivatives, for instance with the third derivative almost universally being called <span class="kw">jerk</span>,<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> but velocity and acceleration are by far the most useful. It’s worth digesting what these mean before we move on: velocity describes how the position changes in a small amount of time, and acceleration describes how the velocity changes in a small amount of time.</p>
+<div id="nte-example-vel-accel-sign" class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Example&nbsp;1.8
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Construct a function <span class="math inline">\(x(t)\)</span> such that, at four different times, <span class="math inline">\(v(t)\)</span> and <span class="math inline">\(a(t)\)</span> have every possible pair of signs; that is, <span class="math inline">\(v(t)&gt;0\)</span> and <span class="math inline">\(a(t)&gt;0\)</span> at some time, <span class="math inline">\(v(t)&lt;0\)</span> and <span class="math inline">\(a(t)&gt;0\)</span> at some time, and so on.</p>
+<div class="callout callout-style-default callout-answer callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>An example is <span class="math inline">\(x(t)=\sin t\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-soln callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Taking derivatives, we have that <span class="math inline">\(v(t)=\cos t\)</span> and <span class="math inline">\(a(t)=-\sin t\)</span>. Then we have the following: <span class="math display">\[\begin{aligned}
+v\left(\frac{\pi}{4}\right)=\frac{\sqrt{2}}{2}&gt;0 &amp; , a\left(\frac{\pi}{4}\right)=-\frac{\sqrt{2}}{2}&lt;0 \\
+v\left(\frac{3\pi}{4}\right)=-\frac{\sqrt{2}}{2}&lt;0 &amp; , a\left(\frac{3\pi}{4}\right)=-\frac{\sqrt{2}}{2}&lt;0 \\
+v\left(\frac{5\pi}{4}\right)=-\frac{\sqrt{2}}{2}&lt;0 &amp; , a\left(\frac{5\pi}{4}\right)=\frac{\sqrt{2}}{2}&gt;0 \\
+v\left(\frac{7\pi}{4}\right)=\frac{\sqrt{2}}{2}&gt;0 &amp; , a\left(\frac{7\pi}{4}\right)=\frac{\sqrt{2}}{2}&gt;0
+\end{aligned}\]</span> How do we interpret these? Let positive values of <span class="math inline">\(x\)</span> be to the right. As two examples, when <span class="math inline">\(v&gt;0\)</span> and <span class="math inline">\(a&lt;0\)</span>, the particle is moving to the right and slowing down, and when <span class="math inline">\(v&lt;0\)</span> and <span class="math inline">\(a&lt;0\)</span>, the particle is moving to the left and speeding up.</p>
+</div>
+</div>
+</div>
+<p></p>
+</div>
+</div>
+<p>From the definition we can get velocity and acceleration from the position, but of course by the fundamental theorem of calculus we can go in the other direction as well.</p>
+<div id="nte-example-vel-to-pos" class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Example&nbsp;1.9
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>At time <span class="math inline">\(t=0\)</span>, a particle is at position <span class="math inline">\(x(0)=0\)</span>. Describe its position <span class="math inline">\(x(t)\)</span> if it is moving at a constant velocity <span class="math inline">\(v(t)=v_0\)</span>.</p>
+<div class="callout callout-style-default callout-answer callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(x(t)=v_0t\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-soln callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Because <span class="math inline">\(v=x'\)</span>, we know that <span class="math inline">\(x\)</span> must be the integral of <span class="math inline">\(v\)</span> over time. Thus, <span class="math display">\[x(t)=\int v(t)\,dt=\int v_0\,dt=v_0t+C\]</span> What should <span class="math inline">\(C\)</span> be? Since we know the position at <span class="math inline">\(t=0\)</span>, we can substitute it to get <span class="math display">\[x(0)=C\]</span> so <span class="math inline">\(C\)</span> should be zero. We conclude that <span class="math inline">\(x(t)=v_0t\)</span>. One thing to observe here is that the <span class="math inline">\(x(0)=0\)</span> is crucial! Otherwise, the velocity only determines <span class="math inline">\(x\)</span> up to a constant, leaving an undetermined <span class="math inline">\(C\)</span>.</p>
+</div>
+</div>
+</div>
+<p></p>
+</div>
+</div>
+</section>
+<section id="units" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="units"><span class="header-section-number">1.3</span> Units</h2>
+<p>I mentioned <span class="kw">units</span> earlier in <a href="#nte-def-space" class="quarto-xref"><span>1.1</span></a> and <a href="#nte-def-time" class="quarto-xref"><span>1.2</span></a> without elaboration. While we can do algebra without explicitly specifying a unit, in order to assign concrete numbers to quantities we must specify and, importantly, match our units in any equation.</p>
+<p>For exmaple, suppose we want to convert a day into seconds. We do this with a chain of unit conversions: <span class="math display">\[1\text{ day}\cdot\frac{24\text{ hours}}{1\text{ day}}\cdot\frac{60\text{ minutes}}{1\text{ hour}}\cdot\frac{60\text{ seconds}}{1\text{ minute}}=86400\text{ seconds}\]</span> Each of the fractions is equal to one, since the numerators and denominators are equal, so multiplying by them doesn’t change the quantity. Then, each of the extraneous units (days, hours, minutes) cancel out, since they all appear once each in the numerator and denominator. We conclude that there are <span class="math inline">\(86400\)</span> seconds in one day.</p>
+<p>Here we see several units with the same <span class="kw">dimension</span>, the underlying quantity that all of the units measure (in this case time). While we can equate expressions in different units in the manner above, we <em>cannot</em> equate expressions with different dimensions, nor can we add them together. Thus, statements like <span class="math inline">\(1\text{ meter}=1\text{ second}\)</span> or <span class="math inline">\(1\text{ meter}+1\text{ second}\)</span> are meaningless.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> Of course, we <em>can</em> multiply and divide units; after all, we did just that in the example above.</p>
+<div id="nte-remark-dimensional-analysis" class="callout callout-style-default callout-remark callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Remark&nbsp;1.10
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The fact that both sides of any equation must have dimensions that agree is an incredibly powerful tool to sanity-checking your equations. This is the technique of <span class="kw">dimensional analysis</span> — if your dimensions are wrong, then you know for certain that you got something wrong in your derivation!</p>
+</div>
+</div>
+<p>The SI mentioned in <a href="#nte-def-space" class="quarto-xref"><span>1.1</span></a> and <a href="#nte-def-time" class="quarto-xref"><span>1.2</span></a> is the International System of Units,<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> which defines seven <span class="kw">base quantities</span> and corresponding <span class="kw">base units</span>. We’ve met two of each, those being length measured in meters and time measured in seconds. The remainder will be introduced as they arise. There are also a set of <span class="kw">SI prefixes</span>, which modify the units: for instance, there are 1000 meters in a <em>kilo</em>meter, and 1000 <em>milli</em>meters in a meter.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> These are standard but not always used; for instance, even though milliseconds are common as a unit, no one ever measures things in kiloseconds despite the fact that it is a valid unit.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></p>
+<div id="nte-example-area-units" class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Example&nbsp;1.11
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>What quantity does a square meter (i.e.&nbsp;<span class="math inline">\(\text{m}^2\)</span>) measure? How many square meters are in a square kilometer?</p>
+<div class="callout callout-style-default callout-answer callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Square meters measure area. <span class="math inline">\(1\text{ km}^2=10^6\text{ m}^2\)</span></p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-soln callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>If we consider a rectangle, the area is calculated by multiplying the length and the width. Both of these are measured in meters, so their product should be measured in square meters.</p>
+<p>To convert a square kilometer, we have <span class="math display">\[1\text{ km}^2\cdot\left(\frac{1000\text{ m}}{1\text{ km}}\right)^2=10^6\text{ m}^2\]</span> Be careful about the SI prefix here — it’s easy to instinctively think that a square kilometer is <span class="math inline">\(1000\)</span> square meters due to the kilo- prefix! But we have to cancel out the kilometer unit <em>twice</em> due to the square.</p>
+</div>
+</div>
+</div>
+<p></p>
+</div>
+</div>
+<div id="nte-example-area-units" class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Example&nbsp;1.12
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>What units are velocity measured in?</p>
+<div class="callout callout-style-default callout-answer callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Velocity is measured in meters per second, or <span class="math inline">\(\text{m}/\text{s}\)</span>.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-soln callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>From either <a href="#nte-def-vel-accel-1d" class="quarto-xref"><span>1.7</span></a> or <a href="#nte-example-vel-to-pos" class="quarto-xref"><span>1.9</span></a>, we have that velocity can be expressed as a length divided by time. Thus, we divide the corresponding units to get <span class="math inline">\(\text{m}/\text{s}\)</span>.</p>
+</div>
+</div>
+</div>
+<p></p>
+</div>
+</div>
+<div id="nte-question-accel-jerk-units" class="callout callout-style-default callout-question callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Question&nbsp;1.13
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>What units are acceleration and jerk measured in?</p>
+</div>
+</div>
+</section>
+<section id="reference-frames" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="reference-frames"><span class="header-section-number">1.4</span> Reference Frames</h2>
+<p>So far, we’ve implicitly been standing still as the point particle moves around. However, it is often useful, especially when we introduce multiple particles, to change our perspective and describe motion relative to ourselves. Suppose our position is given by <span class="math inline">\(x_0(t)\)</span>; then, the particle’s position relative to us is <span class="math inline">\(x(t)-x_0(t)\)</span>. This transformation can be written as a map <span class="math display">\[x\mapsto x-x_0(t)\]</span> which reads as “<span class="math inline">\(x\)</span> maps to <span class="math inline">\(x-x_0\)</span>.” Note that time</p>
+<div id="nte-example-constant-frame" class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Example&nbsp;1.14
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Show that if <span class="math inline">\(x_0(t)\)</span> is constant, then <span class="math inline">\(v(t)\)</span> is the same before and after the transformation.</p>
+<div class="callout callout-style-default callout-soln callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>We have the map <span class="math inline">\(x\mapsto x-x_0\)</span> for some constant <span class="math inline">\(x_0\)</span>. The velocity is the time derivative of <span class="math inline">\(x\)</span>, so we have</p>
+<p><span class="math display">\[\frac{d}{dt}(x-x_0)=\frac{dx}{dt}=v\]</span></p>
+<p>since the time derivative of <span class="math inline">\(x_0\)</span> is zero by definition.</p>
+</div>
+</div>
+</div>
+<p></p>
+</div>
+</div>
+<p>This is a change in <span class="kw">reference frame</span>. Note that we haven’t changed any of the particles or how they behave, just changed the way we assign numbers to them based on our perspective.</p>
+</section>
+<section id="motion-in-three-dimensions" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="motion-in-three-dimensions"><span class="header-section-number">1.5</span> Motion in Three Dimensions</h2>
+<p>At last, let’s introduce our other two spatial dimensions back into our position.</p>
+<div id="nte-def-vel-accel" class="callout callout-style-default callout-definition callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Definition&nbsp;1.15: Velocity and acceleration
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The <span class="kw">velocity</span> of a particle with position <span class="math inline">\(\mathbf{x}\)</span> is equal to <span class="math display">\[\mathbf{v}(t)=\frac{d\mathbf{x}}{dt}=\mathbf{x}'(t)=\dot{\mathbf{x}}(t)=(x'(t),y'(t),z'(t))\]</span> Likewise, the <span class="kw">acceleration</span> of a particle is equal to <span class="math display">\[\mathbf{a}(t)=\frac{d\mathbf{v}}{dt}=\frac{d^2\mathbf{x}}{dt^2}=\mathbf{x}''(t)=\ddot{\mathbf{x}}(t)=(x''(t),y''(t),z''(t))\]</span> The magnitudes of velocity and acceleration are often written as <span class="math inline">\(v(t)\)</span> and <span class="math inline">\(a(t)\)</span>.</p>
+</div>
+</div>
+<div id="nte-question-kinematics-1d-equiv" class="callout callout-style-default callout-question callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Question&nbsp;1.16
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Confirm that these agree with the one-dimensional results when <span class="math inline">\(y(t)=z(t)=0\)</span>.</p>
+</div>
+</div>
+<p>In principle, this is all we need for classical kinematics.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a> The rest is applying these ideas, perhaps best illustrated with an example.</p>
+<div id="nte-example-uniform-circular" class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Example&nbsp;1.17: Uniform circular motion
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A particle has position <span class="math display">\[\mathbf{x}(t)=(r\cos\omega t,r\sin\omega t,0)\]</span> Calculate its velocity and acceleration vectors.</p>
+<div class="callout callout-style-default callout-soln callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-26" class="callout-26-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>We take one time derivative to get <span class="math display">\[\mathbf{v}(t)=(-r\omega\sin\omega t,r\omega\cos\omega t,0)\]</span> Of note (and you should check this yourself), <span class="math inline">\(\mathbf{x}\)</span> and <span class="math inline">\(\mathbf{v}\)</span> are perpendicular to each other! This makes sense, since the particle is moving in a circle, so <span class="math inline">\(\mathbf{v}\)</span> should point tangentially along the circle’s circumference, which is perpendicular to the radius at any point. We can take another derivative to get <span class="math display">\[\mathbf{a}(t)=(-r\omega^2\cos\omega t,-r\omega^2\sin\omega t,0)=\omega^2\mathbf{x}(t)\]</span> This is even more remarkable; the acceleration always points directly opposite to the position vector, which is to say it points <em>inwards</em> towards the center of the circle! This is a <span class="kw">centripetal</span><a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a> acceleration.</p>
+</div>
+</div>
+</div>
+<p></p>
+</div>
+</div>
+</section>
+<section id="exercises" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="exercises"><span class="header-section-number">1.6</span> Exercises</h2>
+<div id="exr-kinematic-equations" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1.1 (Kinematic equations)</strong></span> A particle is moving in one dimension with constant acceleration <span class="math inline">\(a\)</span> and with position and velocity at time <span class="math inline">\(t=0\)</span> of <span class="math inline">\(x_0\)</span> and <span class="math inline">\(v_0\)</span>, respectively. Prove the following equations: <span class="math display">\[\begin{aligned}
+v(t) &amp; = v_0+at \\
+x(t) &amp; = x_0+v_0t+\frac{1}{2}at^2 \\
+v(t)^2 &amp; = v_0^2+2a(x(t)-x_0) \\
+x(t) &amp; = x_0+\left(\frac{v_0+v(t)}{2}\right)t
+\end{aligned}\]</span></p>
+<div class="callout callout-style-default callout-soln callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-28-contents" aria-controls="callout-28" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-28" class="callout-28-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The first and second equations are proven in a manner similar to <a href="#nte-example-vel-to-pos" class="quarto-xref"><span>1.9</span></a> by integrating the acceleration once and twice respectively. To prove the third equation, we can take the RHS and substitute the second and first equations to get <span class="math display">\[v_0^2+2a(x(t)-x_0)=v_0^2+2av_0t+a^2t^2=(v_0+at)^2=v(t)^2\]</span> To prove the fourth equation, we first rearrange the third equation to get <span class="math display">\[2a(x(t)-x_0)=v(t)^2-v_0^2=(v(t)+v_0)(v(t)-v_0)\]</span> Substituting the first equation yields <span class="math display">\[2a(x(t)-x_0)=(v_0+v(t))at\]</span> and the result follows after dividing by <span class="math inline">\(2a\)</span> and rearranging.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="exr-constant-jerk" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1.2</strong></span> A particle is moving in one dimension with constant <em>jerk</em> <span class="math inline">\(j\)</span> and with position, velocity, and acceleration at time <span class="math inline">\(t=0\)</span> of <span class="math inline">\(x_0\)</span>, <span class="math inline">\(v_0\)</span>, and <span class="math inline">\(a_0\)</span>, respectively. Find an expression for <span class="math inline">\(x(t)\)</span>.</p>
+<div class="callout callout-style-default callout-answer callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-29" class="callout-29-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math display">\[x(t)=\frac{1}{6}jt^3+\frac{1}{2}a_0t^2+v_0t+x_0\]</span></p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-soln callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-30" class="callout-30-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>We proceed similarly to <a href="#nte-example-vel-to-pos" class="quarto-xref"><span>1.9</span></a>. We have <span class="math display">\[\begin{aligned}
+a(t) &amp; = \int j(t)\,dt=\int j\,dt=jt+a_0 \\
+v(t) &amp; = \int a(t)\,dt=\frac{1}{2}jt^2+a_0t+v_0 \\
+x(t) &amp; = \int v(t)\,dt=\frac{1}{6}jt^3+\frac{1}{2}a_0t^2+v_0t+x_0
+\end{aligned}\]</span> Note the resemblance to the second kinematic equation. In particular, if the jerk is zero then it reduces to the second kinematic equation, since the acceleration is constant.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="exr-uniform-circular" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1.3</strong></span> Consider the particle from <a href="#nte-example-uniform-circular" class="quarto-xref"><span>1.17</span></a>.</p>
+<ol type="1">
+<li>Find the magnitude of the particle’s velocity.</li>
+<li>Find the magnitude of the particle’s acceleration, both in terms of <span class="math inline">\(\omega\)</span> and in terms of <span class="math inline">\(v=\|\mathbf{v}(t)\|\)</span>.</li>
+</ol>
+<div class="callout callout-style-default callout-answer callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-31" class="callout-31-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><span class="math inline">\(\|\mathbf{v}(t)\|=r\omega\)</span></li>
+<li><span class="math inline">\(\|\mathbf{a}(t)\|=r\omega^2=\frac{v^2}{r}\)</span></li>
+</ol>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-soln callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-32" class="callout-32-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The magnitude of velocity is equal to <span class="math display">\[\sqrt{(-r\omega\sin\omega t)^2+(r\omega\cos\omega t)^2}=r\omega\sqrt{\sin^2\omega t+\cos^2\omega t}=r\omega\]</span> The latter equality holds from the Pythagorean identities. The calculation for the acceleration in terms of <span class="math inline">\(\omega\)</span> follows similarly to get <span class="math inline">\(r\omega^2\)</span>. Now, to eliminate the <span class="math inline">\(\omega\)</span> in the expression for acceleration, we can rewrite omega in terms of <span class="math inline">\(v\)</span> as <span class="math inline">\(\omega=v/r\)</span>. Then we substitute <span class="math display">\[a=r\omega^2=r\left(\frac{v}{r}\right)^2=\frac{v^2}{r}\]</span></p>
+</div>
+</div>
+</div>
+</div>
+<div id="exr-projectile-motion" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1.4 (Projectile motion)</strong></span> Under the influence of gravity, particles experience a constant acceleration of <span class="math inline">\(\mathbf{a}(t)=(0,-g,0)\)</span> for some constant <span class="math inline">\(g\)</span>,<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> where <span class="math inline">\(g\approx9.81\text{ m}/\text{s}^2\)</span> on Earth’s surface. A particle is thrown from the origin at time <span class="math inline">\(t=0\)</span> with initial velocity <span class="math inline">\((v_0\cos\theta,v_0\sin\theta,0)\)</span>, where <span class="math inline">\(v_0&gt;0\)</span> and <span class="math inline">\(0&lt;\theta\leq\pi/2\)</span>.</p>
+<ol type="1">
+<li>What is the maximum height attained by the particle?</li>
+<li>What is the time of flight, i.e.&nbsp;when does <span class="math inline">\(y=0\)</span> for the first time after <span class="math inline">\(t=0\)</span>?</li>
+<li>What is the range of the particle, i.e.&nbsp;what is <span class="math inline">\(x\)</span> after the time of flight?</li>
+<li>Given a fixed <span class="math inline">\(v_0\)</span>, for what angle <span class="math inline">\(\theta\)</span> is the <em>maximum height</em> maximized? The <em>time of flight</em>? The <em>range</em>?</li>
+</ol>
+<div class="callout callout-style-default callout-answer callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-33" class="callout-33-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><span class="math inline">\(\frac{v_0^2\sin^2\theta}{2g}\)</span></li>
+<li><span class="math inline">\(\frac{2v_0\sin\theta}{g}\)</span></li>
+<li><span class="math inline">\(\frac{v_0^2\sin2\theta}{g}\)</span></li>
+<li>The maximum height and time of flight are both maximized at <span class="math inline">\(\theta=\pi/2\)</span>. The range is maximized at <span class="math inline">\(\theta=\pi/4\)</span>.</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-soln callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-34-contents" aria-controls="callout-34" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-34" class="callout-34-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>First, let’s look at just the <span class="math inline">\(y\)</span> direction. Since we have constant acceleration, we can apply the second kinematic equation to get <span class="math display">\[y(t)=v_0t\sin\theta-\frac{g}{2}t^2\]</span> The maximum of this can be found with tools from high school algebra, or more tediously (but more generally) by taking the derivative and solving <span class="math display">\[y'(t)=v_0\sin\theta-gt=0\]</span> to get that the maximum height occurs at <span class="math inline">\(t_m=v_0\sin\theta/g\)</span>. Then we substitute <span class="math display">\[y(t_m)=\frac{v_0^2\sin^2\theta}{g}-\frac{v_0^2\sin^2\theta}{2g}=\frac{v_0^2\sin^2\theta}{2g}\]</span> to get the maximum height. Now, the time of flight can be found by solving for <span class="math inline">\(y(t)=0\)</span>. In particular, <span class="math display">\[y(t)=t\left(v_0\sin\theta-\frac{g}{2}t\right)=0\]</span> One root is <span class="math inline">\(t=0\)</span>, which tells us what we already know, i.e.&nbsp;that the particle starts at <span class="math inline">\(y=0\)</span>. The other root is <span class="math display">\[t=\frac{2v_0\sin\theta}{g}\]</span> which is our time of flight. To get the range from this, note that our velocity in the <span class="math inline">\(x\)</span> direction is <em>constant</em>, since the acceleration is zero. Thus, since we start at <span class="math inline">\(x=0\)</span>, we can multiply the time of flight by the <span class="math inline">\(x\)</span>-velocity to get the range <span class="math display">\[\left(v_0\cos\theta\right)\left(\frac{2v_0\sin\theta}{g}\right)=\frac{2v_0^2\sin\theta\cos\theta}{g}=\frac{v_0^2\sin2\theta}{g}\]</span> Finally, to maximize each of these, we note that <span class="math inline">\(\sin\)</span> and <span class="math inline">\(\sin^2\)</span> are both maximized when the argument is <span class="math inline">\(\pi/2\)</span>. Thus, the maximum height and time of flight are both maximized at <span class="math inline">\(\theta=\pi/2\)</span>, i.e.&nbsp;the particle is thrown straight upward. On the other hand, the range is maximized at <span class="math inline">\(\theta=\pi/4\)</span>, i.e.&nbsp;the particle is thrown at a 45-degree angle, being a compromise between maximizing the horizontal velocity and the time that the particle has to travel.</p>
+<p>As one final note, we’ve kept <span class="math inline">\(v_0\)</span> constant through this problem, but if we vary both <span class="math inline">\(v_0\)</span> and <span class="math inline">\(\theta\)</span>, we can actually get <em>any</em> combination of range and time of flight we desire. A version of this is used by some modern artillery systems with the technique of multiple round simultaneous impact (MRSI), which allow a single gun to fire multiple shells that hit a target at the same time, reducing the amount of time a target has to take cover and therefore increasing casualties.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="exr-not-uniform-circular" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1.5</strong></span> A particle has position <span class="math display">\[\mathbf{x}(t)=(vt\cos\omega t,vt\sin\omega t,0)\]</span> for constants <span class="math inline">\(v\)</span> and <span class="math inline">\(\omega\)</span>. Find its velocity and acceleration.</p>
+<div class="callout callout-style-default callout-answer callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-35-contents" aria-controls="callout-35" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-35" class="callout-35-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math display">\[\begin{align}
+\mathbf{v}(t) &amp; = (v\cos\omega t-v\omega t\sin\omega t,v\sin\omega t+v\omega t\cos\omega t,0) \\
+\mathbf{a}(t) &amp; = (-2v\omega\sin\omega t-v\omega t\cos\omega t,2v\omega\cos\omega t-v\omega t\sin\omega t,0)
+\end{align}\]</span></p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-soln callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-36-contents" aria-controls="callout-36" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-36" class="callout-36-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Taking the derivative and making use of the product rule, <span class="math display">\[\begin{align}
+\mathbf{v}(t) &amp; = \frac{d}{dt}\mathbf{x}(t) \\
+&amp; = \frac{d}{dt}\mathbf{x}(t)=(vt\cos\omega t,vt\sin\omega t,0) \\
+&amp; = (v\cos\omega t-v\omega t\sin\omega t,v\sin\omega t+v\omega t\cos\omega t,0) \\
+&amp; = (v\cos\omega t,v\sin\omega t,0)+(-v\omega t\sin\omega t,v\omega t\cos\omega t,0)
+\end{align}\]</span> I’ve split out some terms for convenience; let’s pause for a moment and interpret this. The first term is parallel to <span class="math inline">\(\mathbf{x}(t)\)</span>, and it represents the fact that the particle is moving outwards at a steady rate; indeed, at time <span class="math inline">\(t\)</span>, the particle is at distance <span class="math inline">\(vt\)</span> from the origin, and the magnitude of the first term of the velocity is <span class="math inline">\(v\)</span>. The second term looks very much like the velocity in uniform circular motion — in fact, it’s identical if we replace <span class="math inline">\(vt\)</span> with <span class="math inline">\(r\)</span>! This represents the motion of the particle along an ever-expanding circle; as the circle gets bigger, it has to move faster and faster.</p>
+<p>Now taking another derivative, <span class="math display">\[\begin{align}
+\mathbf{a}(t) &amp; = \frac{d}{dt}\mathbf{v}(t) \\
+&amp; = \frac{d}{dt}(v\cos\omega t,v\sin\omega t,0)+\frac{d}{dt}(-v\omega t\sin\omega t,v\omega t\cos\omega t,0) \\
+&amp; = (-v\omega\sin\omega t,v\omega\cos\omega t,0) \\
+&amp; \qquad+(-v\omega\sin\omega t-v\omega^2t\cos\omega t,v\omega\cos\omega^2t-v\omega t\sin\omega t,0) \\
+&amp; = (-2v\omega\sin\omega t-v\omega^2t\cos\omega t,2v\omega\cos\omega^2t-v\omega t\sin\omega t,0) \\
+&amp; = (-2v\omega\sin\omega t,2v\omega\cos\omega t,0)+(-v\omega^2t\cos\omega t,-v\omega^2t\sin\omega t,0)
+\end{align}\]</span> Like before, the second term corresponds to the centripetal acceleration. The first term requires a little more care. The direction makes sense: the velocity of the particle is increasing, so we expect there to be a tangential acceleration. However, it’s double what we would have if the particle were just increasing in velocity along a circle. But recall that the particle is also moving outward, and while that component of velocity has constant magnitude, its direction is constantly changing, which contributes to the acceleration! As it turns out, the this effect is identical in direction and magnitude to the effect of the increasing tangential velocity, hence the factor of two.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="exr-cylindrical-kinematics" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1.6 (Kinematics in cylindrical coordinates)</strong></span> Consider a particle’s position in cylindrical coordinates <span class="math inline">\((\rho,\varphi,z)\)</span>. The unit vectors <span class="math inline">\(\hat{r}\)</span>, <span class="math inline">\(\hat{\theta}\)</span>, and <span class="math inline">\(\hat{z}\)</span> point in the direction of increasing values of each coordinate.</p>
+<ol type="1">
+<li>Find the velocity and acceleration of the particle in terms of the unit vectors, the coordinates, and the derivatives of the coordinates.</li>
+<li>Confirm this result using <a href="#nte-example-uniform-circular" class="quarto-xref"><span>1.17</span></a> and <a href="#exr-not-uniform-circular" class="quarto-xref"><span>1.5</span></a>.</li>
+</ol>
+<div class="callout callout-style-default callout-answer callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-37-contents" aria-controls="callout-37" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-37" class="callout-37-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math display">\[\begin{align}
+\mathbf{v}(t) &amp; = \dot{\rho}\hat{\rho}+\rho\dot{\varphi}\hat{\varphi}+\dot{z}\hat{z} \\
+\mathbf{a}(t) &amp; = (\ddot{\rho}-\rho\dot{\varphi}^2)\hat{\rho}+(\rho\ddot{\varphi}+2\dot{\rho}\dot{\varphi})\hat{\varphi}+\ddot{z}\hat{z}
+\end{align}\]</span></p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-soln callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-38-contents" aria-controls="callout-38" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-38" class="callout-38-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The equivalents in Cartesian coordinates are <span class="math display">\[\begin{align}
+\mathbf{v} &amp; = \dot{x}\hat{x}+\dot{y}\hat{y}+\dot{z}\hat{z} \\
+\mathbf{a} &amp; = \ddot{x}\hat{x}+\ddot{y}\hat{y}+\ddot{z}\hat{z}
+\end{align}\]</span> <span class="math inline">\(z\)</span> is unchanged, so we only need to eliminate the <span class="math inline">\(x\)</span>s and <span class="math inline">\(y\)</span>s. The derivatives of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> can be found by differentiating their usual relation with <span class="math inline">\(\rho\)</span> and <span class="math inline">\(\varphi\)</span>, namely <span class="math display">\[\begin{align}
+\dot{x} &amp; = \frac{d}{dt}\rho\cos\varphi \\
+&amp; = \dot{\rho}\cos\varphi-\rho\dot{\varphi}\sin\varphi \\
+\ddot{x} &amp; = \frac{d}{dt}(\dot{\rho}\cos\varphi-\rho\dot{\varphi}\sin\varphi) \\
+&amp; = (\ddot{\rho}-\rho\dot{\varphi}^2)\cos\varphi-(\rho\ddot{\varphi}+2\dot{\rho}\dot{\varphi})\sin\varphi \\
+\dot{y} &amp; = \frac{d}{dt}\rho\sin\varphi \\
+&amp; = \dot{\rho}\sin\varphi+\rho\dot{\varphi}\cos\varphi \\
+\ddot{y} &amp; = \frac{d}{dt}(\dot{\rho}\sin\varphi+\rho\dot{\varphi}\cos\varphi) \\
+&amp; = (\ddot{\rho}-\rho\dot{\varphi}^2)\sin\varphi+(\rho\ddot{\varphi}+2\dot{\rho}\dot{\varphi})\cos\varphi
+\end{align}\]</span> The unit vector relations can be found geometrically. In fact, <span class="math inline">\(\hat{\rho}\)</span> and <span class="math inline">\(\hat{\varphi}\)</span> are just <span class="math inline">\(\hat{x}\)</span> and <span class="math inline">\(\hat{y}\)</span> rotated by an angle of <span class="math inline">\(\varphi\)</span>, so we have <span class="math display">\[\begin{align}
+\hat{x} &amp; = \cos\varphi\hat{\rho}-\sin\varphi\hat{\varphi} \\
+\hat{y} &amp; = \sin\varphi\hat{\rho}+\cos\varphi\hat{\varphi}
+\end{align}\]</span> Substituting all of this into the original expressions, we get <span class="math display">\[\begin{align}
+\mathbf{v} &amp; = \dot{x}\hat{x}+\dot{y}\hat{y}+\dot{z}\hat{z} \\
+&amp; = (\dot{\rho}\cos\varphi-\rho\dot{\varphi}\sin\varphi)(\cos\varphi\hat{\rho}-\sin\varphi\hat{\varphi}) \\
+&amp; \qquad+(\dot{\rho}\sin\varphi+\rho\dot{\varphi}\cos\varphi)(\sin\varphi\hat{\rho}+\cos\varphi\hat{\varphi})+\dot{z}\hat{z} \\
+&amp; = \dot{\rho}(\cos^2\varphi+\sin^2\varphi)\hat{\rho}+\rho\dot{\varphi}(\sin^2\varphi+\cos^2\varphi)\hat{\varphi}+\dot{z}\hat{z} \\
+&amp; = \dot{\rho}\hat{\rho}+\rho\dot{\varphi}\hat{\varphi}+\dot{z}\hat{z} \\
+\mathbf{a} &amp; = \ddot{x}\hat{x}+\ddot{y}\hat{y}+\ddot{z}\hat{z} \\
+&amp; = ((\ddot{\rho}-\rho\dot{\varphi}^2)\cos\varphi-(\rho\ddot{\varphi}+2\dot{\rho}\dot{\varphi})\sin\varphi)(\cos\varphi\hat{\rho}-\sin\varphi\hat{\varphi}) \\
+&amp; \qquad+((\ddot{\rho}-\rho\dot{\varphi}^2)\sin\varphi+(\rho\ddot{\varphi}+2\dot{\rho}\dot{\varphi})\cos\varphi)(\sin\varphi\hat{\rho}+\cos\varphi\hat{\varphi})+\ddot{z}\hat{z} \\
+&amp; = (\ddot{\rho}-\rho\dot{\varphi}^2)(\cos^2\varphi+\sin^2\varphi)\hat{\rho}+(\rho\ddot{\varphi}+2\dot{\rho}\dot{\varphi})(\sin^2\varphi+\cos^2\varphi)\hat{\varphi}+\ddot{z}\hat{z} \\
+&amp; = (\ddot{\rho}-\rho\dot{\varphi}^2)\hat{\rho}+(\rho\ddot{\varphi}+2\dot{\rho}\dot{\varphi})\hat{\varphi}+\ddot{z}\hat{z}
+\end{align}\]</span> Now to apply these to the two cases. For uniform circular motion, we have that <span class="math inline">\(\rho(t)=r\)</span>, <span class="math inline">\(\varphi(t)=\omega t\)</span>, and <span class="math inline">\(z(t)=0\)</span>. Thus, we have <span class="math display">\[\begin{align}
+\mathbf{v}(t) &amp; = \dot{\rho}\hat{\rho}+\rho\dot{\varphi}\hat{\varphi}+\dot{z}\hat{z} \\
+&amp; = r\omega\hat{\phi} \\
+\mathbf{a}(t) &amp; = (\ddot{\rho}-\rho\dot{\varphi}^2)\hat{\rho}+(\rho\ddot{\varphi}+2\dot{\rho}\dot{\varphi})\hat{\varphi}+\ddot{z}\hat{z} \\
+&amp; = -r\omega^2\hat{\rho}
+\end{align}\]</span> These give us the correct magnitudes and directions. For the modified circular motion, we have that <span class="math inline">\(\rho(t)=vt\)</span>, <span class="math inline">\(\varphi(t)=\omega t\)</span>, and <span class="math inline">\(z(t)=0\)</span>. Thus, we have <span class="math display">\[\begin{align}
+\mathbf{v}(t) &amp; = \dot{\rho}\hat{\rho}+\rho\dot{\varphi}\hat{\varphi}+\dot{z}\hat{z} \\
+&amp; = v\hat{\rho}+v\omega t\hat{\varphi} \\
+\mathbf{a}(t) &amp; = (\ddot{\rho}-\rho\dot{\varphi}^2)\hat{\rho}+(\rho\ddot{\varphi}+2\dot{\rho}\dot{\varphi})\hat{\varphi}+\ddot{z}\hat{z} \\
+&amp; = -v\omega^2t\hat{\rho}+2v\omega\hat{\varphi}
+\end{align}\]</span> We can check that the two terms in each align with the tangential and radial terms we identified when solving in Cartesian coordinates.</p>
+<p>Observe in the latter case that what was originally a rather verbose calculation has been reduced to something quite straightforward. Of course the derivation of the velocity and acceleration expressions was also quite verbose, but once you have such an expression, it can be easily reused where appropriate, in this case for setups with an obvious rotational symmetry.</p>
+</div>
+</div>
+</div>
+</div>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
@@ -378,6 +1170,24 @@ div.callout-theorem.callout-style-default .callout-icon::before, div.callout-the
 Knuth, Donald E. 1984. <span>“Literate Programming.”</span> <em>Comput. J.</em> (USA) 27 (2): 97–111. <a href="https://doi.org/10.1093/comjnl/27.2.97">https://doi.org/10.1093/comjnl/27.2.97</a>.
 </div>
 </div>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Assuming you are a physical being reading this and not some abstract entity, although if you are one of those, you should get in touch because that sounds super interesting.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Particularly in relativity, where time isn’t quite as straightforward as in classical mechanics, having a rigorous operational definition is critial.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Not yet, anyway. Once we introduce relativity there will be a quite natural way to define the distance between points in spacetime.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>At least in the way described here. Quantum mechanics sort of has them, but in a way that is very different to how we’re treating them here.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>The fourth derivative is sometimes called <em>jounce</em>, though personally I prefer the semi-joke names of <em>snap</em>, <em>crackle</em>, and <em>pop</em> for derivatives four, five, and six respectively. I’ve never seen those derivatives get used practically anyway (whereas jerk is at least occasionally used), so I think it’s fine to have some fun with them.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>To borrow from the physicist Wolfgang Pauli, these statements are “not even wrong,” which is to say that they are so malformed that we can’t sensibly evaluate the truth of them. “There are 60 seconds in a day” is false; “there are 60 seconds in a meter” doesn’t make sense.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p><em>Système international d’unités</em> in French, which is why the S and I are in that order. It’s in French because it is coordinated by the International Bureau of Weights and Measures (BIPM — <em>Bureau international des poids et mesures</em>), which was founded back when French was more common than English as a scientific <em>lingua franca</em> (also hence the term <em>lingua franca</em>).<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>Full listings of prefixes can be readily found online or in most physics books.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>A kilosecond is sixteen minutes and forty seconds, incidentally.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>I’ve glossed over a lot of details on reference frames; in particular we can rotate our perspective, mixing <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, and <span class="math inline">\(z\)</span> together. We’ll discuss rotational dynamics in more detail in a later chapter; it’s rather too in-depth for now.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>Latin for center-seeking.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>Of course, gravity is <em>much</em> more complicated than this, even before we account for relativity. Again, simplifications — this is approximately true near Earth’s surface, which for most of us encompasses nearly all of our direct experience.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -863,8 +1673,8 @@ Knuth, Donald E. 1984. <span>“Literate Programming.”</span> <em>Comput. J.</
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../../src/qmd/formatting.html" class="pagination-link" aria-label="Formatting Samples">
-        <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Formatting Samples</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../../src/qmd/classical-mechanics/dynamics.html" class="pagination-link" aria-label="Dynamics">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Dynamics</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

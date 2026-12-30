@@ -4,12 +4,12 @@
 <div class="epigraph-wrapper clearfix">
   <figure class="text-end w-50 float-end">
     <blockquote class="blockquote">
-      <p>Let’s start at the very beginning,</p>
+      <p>Let's start at the very beginning,</p>
       <p>A very good place to start</p>
     </blockquote>
     <hr>
     <figcaption>
-      <p>“Do-Re-Mi," from <i>The Sound of Music</i></p>
+      <p>"Do-Re-Mi," from <i>The Sound of Music</i></p>
       <p>Richard Rodgers and Oscar Hammerstein II</p>
     </figcaption>
   </figure>

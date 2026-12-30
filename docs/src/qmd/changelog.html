@@ -297,6 +297,24 @@ div.callout-theorem.callout-style-default .callout-icon::before, div.callout-the
  <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Kinematics</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../src/qmd/classical-mechanics/dynamics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Dynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../src/qmd/classical-mechanics/energy-momentum.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Energy and Momentum</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../src/qmd/classical-mechanics/fixed-axis-rotation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Fixed-Axis Rotation</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -349,11 +367,11 @@ div.callout-theorem.callout-style-default .callout-icon::before, div.callout-the
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#whats-next" id="toc-whats-next" class="nav-link active" data-scroll-target="#whats-next">What’s Next?</a></li>
-  <li><a href="#recent-changelogs" id="toc-recent-changelogs" class="nav-link" data-scroll-target="#recent-changelogs">Recent Changelogs</a>
+  <li><a href="#whats-new" id="toc-whats-new" class="nav-link active" data-scroll-target="#whats-new">What’s New?</a>
   <ul class="collapse">
   <li><a href="#xx-2026" id="toc-xx-2026" class="nav-link" data-scroll-target="#xx-2026">0.1.0 (12-xx-2026)</a></li>
   </ul></li>
+  <li><a href="#whats-next" id="toc-whats-next" class="nav-link" data-scroll-target="#whats-next">What’s Next?</a></li>
   <li><a href="#past-changelogs" id="toc-past-changelogs" class="nav-link" data-scroll-target="#past-changelogs">Past Changelogs</a></li>
   </ul>
 </nav>
@@ -380,30 +398,32 @@ div.callout-theorem.callout-style-default .callout-icon::before, div.callout-the
 </header>
 
 
-<section id="whats-next" class="level2">
-<h2 class="anchored" data-anchor-id="whats-next">What’s Next?</h2>
-<p>0.2.0 and 0.3.0 will cover more advanced classical mechanics — in some combination the theory of oscillations, analytical mechanics, rigid body motion, and celestial mechanics. This (very) roughly corresponds to MIT’s <a href="https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/">8.03</a> and <a href="https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/">8.09</a>, though some topics are cut and others added in.</p>
-<p>The ultimate goal pre-1.0 is to cover the core of undergraduate physics, namely classical mechanics (including analytical mechanics), classical electrodynamics, special relativity, quantum mechanics, statistical mechanics, and thermodynamics, in roughly that order. I expect this to take about eight to ten minor versions or so, depending on how things get divided up.</p>
-<p>After that, it’s anyone’s guess. I have a general sense of what chapters I want to include (and some that I’m really excited for), but of course that is subject to change. In general, I plan on incrementing the minor version for every new part or batch of new parts; I wouldn’t expect a 2.x unless something major changes about the format of these notes.</p>
-</section>
-<section id="recent-changelogs" class="level2">
-<h2 class="anchored" data-anchor-id="recent-changelogs">Recent Changelogs</h2>
+<section id="whats-new" class="level2">
+<h2 class="anchored" data-anchor-id="whats-new">What’s New?</h2>
 <section id="xx-2026" class="level3">
 <h3 class="anchored" data-anchor-id="xx-2026">0.1.0 (12-xx-2026)</h3>
 <section id="content" class="level4">
 <h4 class="anchored" data-anchor-id="content">Content</h4>
 <ul>
-<li>Preface and introduction content.</li>
-<li>Full introductory classical mechanics content.</li>
-<li>Draft math chapters for algebra/geometry and single-variable calculus. These may be changed to include substantially more content in the future.</li>
+<li>TODO: Preface and introduction content.</li>
+<li>Full introductory classical mechanics content, with chapters on:
+<ul>
+<li>Kinematics</li>
+<li>TODO: Dynamics</li>
+<li>TODO: Energy and Momentum</li>
+<li>TODO: Fixed-Axis Rotation</li>
+</ul></li>
+<li>TODO: Draft math chapters for algebra/geometry and single-variable calculus. These may be changed to include substantially more content in the future.</li>
+<li>TODO: Cover art for the Classical Mechanics part.</li>
 </ul>
 </section>
 <section id="changes" class="level4">
 <h4 class="anchored" data-anchor-id="changes">Changes</h4>
 <ul>
 <li>New changelog page, with a new callout for changelogs.</li>
-<li>A new hybrid Python and Asymptote workflow for diagrams.</li>
-<li>Light reorganization of files into the <code>src</code> directory.</li>
+<li>Reorganization of files into the <code>src</code> directory.</li>
+<li>Cleanup of <code>clean_callout_tags.py</code>, e.g.&nbsp;with typehints and docstrings.</li>
+<li>TODO: Final post-render script.</li>
 </ul>
 </section>
 <section id="bugfixes" class="level4">
@@ -412,7 +432,24 @@ div.callout-theorem.callout-style-default .callout-icon::before, div.callout-the
 <li>Corrected some buggy behavior in <code>clean_callout_tags.py</code> that was overzealously clearing out links.</li>
 </ul>
 </section>
+<section id="known-issues" class="level4">
+<h4 class="anchored" data-anchor-id="known-issues">Known Issues</h4>
+<ul>
+<li>Lots of issues with custom callouts.
+<ul>
+<li>Nested callouts sometimes do not have the correct icon, and instead inherit the icon of the parent callout.</li>
+<li>Callouts crossreferenced from within a different callout have the wrong header color.</li>
+<li>Nested changelog callouts are spaced weirdly.</li>
+</ul></li>
+</ul>
 </section>
+</section>
+</section>
+<section id="whats-next" class="level2">
+<h2 class="anchored" data-anchor-id="whats-next">What’s Next?</h2>
+<p>Immediate successor versions (at least 0.2.0 and 0.3.0) will cover more advanced classical mechanics — in some combination the theory of oscillations, analytical mechanics, rigid body motion, and celestial mechanics. This (very) roughly corresponds to MIT’s <a href="https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/">8.03</a> and <a href="https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/">8.09</a>, though some topics are cut and others added in.</p>
+<p>The ultimate goal pre-1.0 is to cover the core of undergraduate physics, namely classical mechanics (including analytical mechanics), classical electrodynamics, special relativity, quantum mechanics, statistical mechanics, and thermodynamics, in roughly that order. I expect this to take about eight to ten minor versions or so, depending on how things get divided up.</p>
+<p>After that, it’s anyone’s guess. I have a general sense of what chapters I want to include (and some that I’m really excited for), but of course that is subject to change. In general, I plan on incrementing the minor version for every new part or batch of new parts; I wouldn’t expect a 2.x unless something major changes about the format of these notes.</p>
 </section>
 <section id="past-changelogs" class="level2">
 <h2 class="anchored" data-anchor-id="past-changelogs">Past Changelogs</h2>
@@ -459,7 +496,6 @@ div.callout-theorem.callout-style-default .callout-icon::before, div.callout-the
 </div>
 </div>
 </div>
-<p><br></p>
 </div>
 </div>
 </div>

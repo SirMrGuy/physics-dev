@@ -1,6 +1,8 @@
 project:
   type: book
   output-dir: docs
+  preview:
+    port: 6500
 
 book:
   title: "Unnamed Physics Notes"
@@ -10,6 +12,9 @@ book:
     - part: src/qmd/classical-mechanics/cm-part.qmd
       chapters:
         - src/qmd/classical-mechanics/kinematics.qmd
+        - src/qmd/classical-mechanics/dynamics.qmd
+        - src/qmd/classical-mechanics/energy-momentum.qmd
+        - src/qmd/classical-mechanics/fixed-axis-rotation.qmd
   appendices:
     - part: "Examples"
       chapters:

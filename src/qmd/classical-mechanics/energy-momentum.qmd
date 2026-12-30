@@ -1,0 +1,25 @@
+# Energy and Momentum
+
+```{=html}
+<div class="epigraph-wrapper clearfix">
+  <figure class="text-end w-50 float-end">
+    <blockquote class="blockquote">
+      <p>Can you feel the Kenergy?</p>
+      <p>Feels so real, my Kenergy</p>
+    </blockquote>
+    <hr>
+    <figcaption>
+      <p>"I'm Just Ken"</p>
+      <p>Ryan Gosling, Mark Ronson, and Andrew Wyatt</p>
+    </figcaption>
+  </figure>
+</div>
+```
+
+preamble
+
+## section 1
+
+## section 2
+
+## Exercises

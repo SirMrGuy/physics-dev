@@ -1,29 +1,41 @@
 # Changelog {.unnumbered}
 
-## What's Next?
-
-0.2.0 and 0.3.0 will cover more advanced classical mechanics --- in some combination the theory of oscillations, analytical mechanics, rigid body motion, and celestial mechanics. This (very) roughly corresponds to MIT's [8.03](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/) and [8.09](https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/), though some topics are cut and others added in.
-
-The ultimate goal pre-1.0 is to cover the core of undergraduate physics, namely classical mechanics (including analytical mechanics), classical electrodynamics, special relativity, quantum mechanics, statistical mechanics, and thermodynamics, in roughly that order. I expect this to take about eight to ten minor versions or so, depending on how things get divided up.
-
-After that, it's anyone's guess. I have a general sense of what chapters I want to include (and some that I'm really excited for), but of course that is subject to change. In general, I plan on incrementing the minor version for every new part or batch of new parts; I wouldn't expect a 2.x unless something major changes about the format of these notes.
-
-## Recent Changelogs
+## What's New?
 
 ### 0.1.0 (12-xx-2026)
 
 #### Content
-- Preface and introduction content.
-- Full introductory classical mechanics content.
-- Draft math chapters for algebra/geometry and single-variable calculus. These may be changed to include substantially more content in the future.
+- TODO: Preface and introduction content.
+- Full introductory classical mechanics content, with chapters on:
+    - Kinematics
+    - TODO: Dynamics
+    - TODO: Energy and Momentum
+    - TODO: Fixed-Axis Rotation
+- TODO: Draft math chapters for algebra/geometry and single-variable calculus. These may be changed to include substantially more content in the future.
+- TODO: Cover art for the Classical Mechanics part.
 
 #### Changes
 - New changelog page, with a new callout for changelogs.
-- A new hybrid Python and Asymptote workflow for diagrams.
-- Light reorganization of files into the `src` directory.
+- Reorganization of files into the `src` directory.
+- Cleanup of `clean_callout_tags.py`, e.g. with typehints and docstrings.
+- TODO: Final post-render script.
 
 #### Bugfixes
 - Corrected some buggy behavior in `clean_callout_tags.py` that was overzealously clearing out links.
+
+#### Known Issues
+- Lots of issues with custom callouts.
+    - Nested callouts sometimes do not have the correct icon, and instead inherit the icon of the parent callout.
+    - Callouts crossreferenced from within a different callout have the wrong header color.
+    - Nested changelog callouts are spaced weirdly.
+
+## What's Next?
+
+Immediate successor versions (at least 0.2.0 and 0.3.0) will cover more advanced classical mechanics --- in some combination the theory of oscillations, analytical mechanics, rigid body motion, and celestial mechanics. This (very) roughly corresponds to MIT's [8.03](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/) and [8.09](https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/), though some topics are cut and others added in.
+
+The ultimate goal pre-1.0 is to cover the core of undergraduate physics, namely classical mechanics (including analytical mechanics), classical electrodynamics, special relativity, quantum mechanics, statistical mechanics, and thermodynamics, in roughly that order. I expect this to take about eight to ten minor versions or so, depending on how things get divided up.
+
+After that, it's anyone's guess. I have a general sense of what chapters I want to include (and some that I'm really excited for), but of course that is subject to change. In general, I plan on incrementing the minor version for every new part or batch of new parts; I wouldn't expect a 2.x unless something major changes about the format of these notes.
 
 ## Past Changelogs
 
@@ -45,5 +57,5 @@ v0.0.x is focused on initial setup of the book and filling out a proof of concep
 - Basic README and LICENSE information.
 
 :::
-<br>
+
 ::::

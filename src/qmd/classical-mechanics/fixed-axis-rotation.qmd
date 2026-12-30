@@ -1,0 +1,23 @@
+# Fixed-Axis Rotation
+
+```{=html}
+<div class="epigraph-wrapper clearfix">
+  <figure class="text-end w-50 float-end">
+    <blockquote class="blockquote">
+      <p>Round and round the rugged rock the ragged rascal ran.</p>
+    </blockquote>
+    <hr>
+    <figcaption>
+      <p>Traditional English-language tongue-twister</p>
+    </figcaption>
+  </figure>
+</div>
+```
+
+preamble
+
+## section 1
+
+## section 2
+
+## Exercises

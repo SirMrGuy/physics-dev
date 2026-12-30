@@ -1,3 +1,431 @@
 # Kinematics
 
-More placeholder text
+```{=html}
+<div class="epigraph-wrapper clearfix">
+  <figure class="text-end w-50 float-end">
+    <blockquote class="blockquote">
+      <p>I like to move it, move it</p>
+    </blockquote>
+    <hr>
+    <figcaption>
+      <p>"I Like to Move It"</p>
+      <p>Reel 2 Real (Erick Morillo)</p>
+    </figcaption>
+  </figure>
+</div>
+```
+
+We start with [kinematics]{.keyword}, the study of the geometry of motion. In particular, we will be describing *how* objects move while setting aside for now any questions of *why* they are moving. This simplified environment will give us the tools and foundations not just for classical mechanics, but for virtually all of physics.
+
+## Setting the Stage
+
+So with that, let's actually lay out the pieces we need: where things are moving, and what's going to be doing the moving.
+
+### The Stage: Space and Time
+
+[Space]{.kw} and [time]{.kw} are surprisingly hard to define well, and unfortunately I have to say that I will not be resolving centuries of philosophy here. Nevertheless, I'm sure you already have an intuitive understanding of what space and time are,^[Assuming you are a physical being reading this and not some abstract entity, although if you are one of those, you should get in touch because that sounds super interesting.] and fortunately that intuition will hold for now.
+
+::: {#nte-def-space .definition}
+# Space
+A [point]{.kw} can be specified with three numbers $(x,y,z)$, each measured in units of length. The SI base unit of length is the [meter]{.kw}. [Space]{.kw} consists of the set of all points as $x$, $y$, and $z$ vary over the real numbers.
+:::
+
+These points relate to each other in the way you would expect from Cartesian coordinates, and all the usual rules of geometry apply here.
+
+::: {#nte-def-time .definition}
+# Time
+[Time]{.kw} is specified with a single real number $t$, measured in units of time. The SI base unit of time is the [second]{.kw}.
+:::
+
+::: {#nte-rmk-time-def .remark}
+Time is sometimes defined as "what a clock reads." This is a useful definition in some situations^[Particularly in relativity, where time isn't quite as straightforward as in classical mechanics, having a rigorous operational definition is critial.] and also completely circular, because a clock is just something that measures time. I've opted to define it purely mathematically here, since I think worrying too much about the philosophy of what time (or space) "is" is not especially enlightening at this stage when you already know what time is.
+:::
+
+Time plays a special role in physics. While you can specify a point in time and space simultaneously like $(t, x, y, z)$, you should bear in mind that there's not really a meaningful sense of distance we can define here;^[Not yet, anyway. Once we introduce relativity there will be a quite natural way to define the distance between points in spacetime.] certainly the usual Euclidean distance doesn't make sense, since the units don't match! In that sense, time is truly separate from space in classical mechanics. Given this privileged position, we will often express quantities as functions of time by default. For instance, we might have some quantity $f$ which takes on a value of $f(t)$ at time $t$.
+
+### The Actors: Point Particles
+
+For now, all of the objects we look at will be [point particles]{.kw}, which exist at exactly one point in space at all times.
+
+::: {#nte-def-position .definition}
+# Position
+The [position]{.kw} of a point particle can be expressed with the vector-valued function
+$$\mathbf{x}(t)=(x(t),y(t),z(t))$$
+:::
+
+From the perspective of kinematics, this is all of the information we need to fully specify our point particle!
+
+::: {#nte-remark-point-particle .remark}
+One note before we continue: point particles do not actually exist.^[At least in the way described here. Quantum mechanics sort of has them, but in a way that is very different to how we're treating them here.] Instead, they are a convenient idealized mathematical object that captures the essence of some real-world phenomenon. This is a common pattern in physics: reality is far too complicated to analyze all at once, so we make simplifications in the hopes that the simplified systems still represent reality well enough while being much easier to study. If this idea troubles you, then feel free to think of point particles as just being very small rather than infinitesimal.
+:::
+
+## Motion in One Dimension
+
+For simplicity, let's consider the special case where $y(t)=z(t)=0$ for all $t$.
+
+::: {#nte-question-kinematics-1d .question}
+Convince yourself that our point particle is moving on a line.
+:::
+
+To simplify our notation, we can take our last nonzero component $x(t)$ and just analyze that. So, how can we talk about how $x$ changes with $t$?
+
+::: {#nte-def-vel-accel-1d .definition}
+# One-dimensional velocity and acceleration
+In one dimension, the [velocity]{.kw} of a particle with position x is equal to
+$$v(t)=\frac{dx}{dt}=x'(t)=\dot{x}(t)$$
+Likewise, the [acceleration]{.kw} of a particle is equal to
+$$a(t)=\frac{dv}{dt}=\frac{d^2x}{dt^2}=x''(t)=\ddot{x}(t)$$
+:::
+
+We can keep taking derivatives, for instance with the third derivative almost universally being called [jerk]{.kw},^[The fourth derivative is sometimes called *jounce*, though personally I prefer the semi-joke names of *snap*, *crackle*, and *pop* for derivatives four, five, and six respectively. I’ve never seen those derivatives get used practically anyway (whereas jerk is at least occasionally used), so I think it’s fine to have some fun with them.] but velocity and acceleration are by far the most useful. It’s worth digesting what these mean before we move on: velocity describes how the position changes in a small amount of time, and acceleration describes how the velocity changes in a small amount of time.
+
+:::: {#nte-example-vel-accel-sign .example}
+Construct a function $x(t)$ such that, at four different times, $v(t)$ and $a(t)$ have every possible pair of signs; that is, $v(t)>0$ and $a(t)>0$ at some time, $v(t)<0$ and $a(t)>0$ at some time, and so on.
+
+::: {.answer}
+An example is $x(t)=\sin t$.
+:::
+
+::: {.soln}
+Taking derivatives, we have that $v(t)=\cos t$ and $a(t)=-\sin t$. Then we have the following:
+$$\begin{aligned}
+v\left(\frac{\pi}{4}\right)=\frac{\sqrt{2}}{2}>0 & , a\left(\frac{\pi}{4}\right)=-\frac{\sqrt{2}}{2}<0 \\
+v\left(\frac{3\pi}{4}\right)=-\frac{\sqrt{2}}{2}<0 & , a\left(\frac{3\pi}{4}\right)=-\frac{\sqrt{2}}{2}<0 \\
+v\left(\frac{5\pi}{4}\right)=-\frac{\sqrt{2}}{2}<0 & , a\left(\frac{5\pi}{4}\right)=\frac{\sqrt{2}}{2}>0 \\
+v\left(\frac{7\pi}{4}\right)=\frac{\sqrt{2}}{2}>0 & , a\left(\frac{7\pi}{4}\right)=\frac{\sqrt{2}}{2}>0
+\end{aligned}$$
+How do we interpret these? Let positive values of $x$ be to the right. As two examples, when $v>0$ and $a<0$, the particle is moving to the right and slowing down, and when $v<0$ and $a<0$, the particle is moving to the left and speeding up.
+:::
+
+::::
+
+From the definition we can get velocity and acceleration from the position, but of course by the fundamental theorem of calculus we can go in the other direction as well.
+
+:::: {#nte-example-vel-to-pos .example}
+At time $t=0$, a particle is at position $x(0)=0$. Describe its position $x(t)$ if it is moving at a constant velocity $v(t)=v_0$.
+
+::: {.answer}
+$x(t)=v_0t$.
+:::
+
+::: {.soln}
+Because $v=x'$, we know that $x$ must be the integral of $v$ over time. Thus,
+$$x(t)=\int v(t)\,dt=\int v_0\,dt=v_0t+C$$
+What should $C$ be? Since we know the position at $t=0$, we can substitute it to get
+$$x(0)=C$$
+so $C$ should be zero. We conclude that $x(t)=v_0t$.
+One thing to observe here is that the $x(0)=0$ is crucial! Otherwise, the velocity only determines $x$ up to a constant, leaving an undetermined $C$.
+:::
+
+::::
+
+## Units
+
+I mentioned [units]{.kw} earlier in @nte-def-space and @nte-def-time without elaboration. While we can do algebra without explicitly specifying a unit, in order to assign concrete numbers to quantities we must specify and, importantly, match our units in any equation.
+
+For exmaple, suppose we want to convert a day into seconds. We do this with a chain of unit conversions:
+$$1\text{ day}\cdot\frac{24\text{ hours}}{1\text{ day}}\cdot\frac{60\text{ minutes}}{1\text{ hour}}\cdot\frac{60\text{ seconds}}{1\text{ minute}}=86400\text{ seconds}$$
+Each of the fractions is equal to one, since the numerators and denominators are equal, so multiplying by them doesn't change the quantity. Then, each of the extraneous units (days, hours, minutes) cancel out, since they all appear once each in the numerator and denominator. We conclude that there are $86400$ seconds in one day.
+
+Here we see several units with the same [dimension]{.kw}, the underlying quantity that all of the units measure (in this case time). While we can equate expressions in different units in the manner above, we *cannot* equate expressions with different dimensions, nor can we add them together. Thus, statements like $1\text{ meter}=1\text{ second}$ or $1\text{ meter}+1\text{ second}$ are meaningless.^[To borrow from the physicist Wolfgang Pauli, these statements are "not even wrong," which is to say that they are so malformed that we can't sensibly evaluate the truth of them. "There are 60 seconds in a day" is false; "there are 60 seconds in a meter" doesn't make sense.] Of course, we *can* multiply and divide units; after all, we did just that in the example above.
+
+::: {#nte-remark-dimensional-analysis .remark}
+The fact that both sides of any equation must have dimensions that agree is an incredibly powerful tool to sanity-checking your equations. This is the technique of [dimensional analysis]{.kw} --- if your dimensions are wrong, then you know for certain that you got something wrong in your derivation!
+:::
+
+The SI mentioned in @nte-def-space and @nte-def-time is the International System of Units,^[*Système international d'unités* in French, which is why the S and I are in that order. It's in French because it is coordinated by the International Bureau of Weights and Measures (BIPM --- *Bureau international des poids et mesures*), which was founded back when French was more common than English as a scientific *lingua franca* (also hence the term *lingua franca*).] which defines seven [base quantities]{.kw} and corresponding [base units]{.kw}. We've met two of each, those being length measured in meters and time measured in seconds. The remainder will be introduced as they arise. There are also a set of [SI prefixes]{.kw}, which modify the units: for instance, there are 1000 meters in a *kilo*meter, and 1000 *milli*meters in a meter.^[Full listings of prefixes can be readily found online or in most physics books.] These are standard but not always used; for instance, even though milliseconds are common as a unit, no one ever measures things in kiloseconds despite the fact that it is a valid unit.^[A kilosecond is sixteen minutes and forty seconds, incidentally.]
+
+:::: {#nte-example-area-units .example}
+What quantity does a square meter (i.e. $\text{m}^2$) measure? How many square meters are in a square kilometer?
+
+::: {.answer}
+Square meters measure area. $1\text{ km}^2=10^6\text{ m}^2$
+:::
+
+::: {.soln}
+If we consider a rectangle, the area is calculated by multiplying the length and the width. Both of these are measured in meters, so their product should be measured in square meters.
+
+To convert a square kilometer, we have
+$$1\text{ km}^2\cdot\left(\frac{1000\text{ m}}{1\text{ km}}\right)^2=10^6\text{ m}^2$$
+Be careful about the SI prefix here --- it's easy to instinctively think that a square kilometer is $1000$ square meters due to the kilo- prefix! But we have to cancel out the kilometer unit *twice* due to the square.
+:::
+
+::::
+
+:::: {#nte-example-area-units .example}
+What units are velocity measured in?
+
+::: {.answer}
+Velocity is measured in meters per second, or $\text{m}/\text{s}$.
+:::
+
+::: {.soln}
+From either @nte-def-vel-accel-1d or @nte-example-vel-to-pos, we have that velocity can be expressed as a length divided by time. Thus, we divide the corresponding units to get $\text{m}/\text{s}$.
+:::
+
+::::
+
+::: {#nte-question-accel-jerk-units .question}
+What units are acceleration and jerk measured in?
+:::
+
+## Reference Frames
+
+So far, we've implicitly been standing still as the point particle moves around. However, it is often useful, especially when we introduce multiple particles, to change our perspective and describe motion relative to ourselves. Suppose our position is given by $x_0(t)$; then, the particle's position relative to us is $x(t)-x_0(t)$. This transformation can be written as a map
+$$x\mapsto x-x_0(t)$$
+which reads as "$x$ maps to $x-x_0$." Note that time
+
+:::: {#nte-example-constant-frame .example}
+Show that if $x_0(t)$ is constant, then $v(t)$ is the same before and after the transformation.
+
+::: {.soln}
+We have the map $x\mapsto x-x_0$ for some constant $x_0$. The velocity is the time derivative of $x$, so we have
+
+$$\frac{d}{dt}(x-x_0)=\frac{dx}{dt}=v$$
+
+since the time derivative of $x_0$ is zero by definition.
+:::
+
+::::
+
+This is a change in [reference frame]{.kw}. Note that we haven't changed any of the particles or how they behave, just changed the way we assign numbers to them based on our perspective.
+
+## Motion in Three Dimensions
+
+At last, let's introduce our other two spatial dimensions back into our position.
+
+::: {#nte-def-vel-accel .definition}
+# Velocity and acceleration
+The [velocity]{.kw} of a particle with position $\mathbf{x}$ is equal to
+$$\mathbf{v}(t)=\frac{d\mathbf{x}}{dt}=\mathbf{x}'(t)=\dot{\mathbf{x}}(t)=(x'(t),y'(t),z'(t))$$
+Likewise, the [acceleration]{.kw} of a particle is equal to
+$$\mathbf{a}(t)=\frac{d\mathbf{v}}{dt}=\frac{d^2\mathbf{x}}{dt^2}=\mathbf{x}''(t)=\ddot{\mathbf{x}}(t)=(x''(t),y''(t),z''(t))$$
+The magnitudes of velocity and acceleration are often written as $v(t)$ and $a(t)$.
+:::
+
+::: {#nte-question-kinematics-1d-equiv .question}
+Confirm that these agree with the one-dimensional results when $y(t)=z(t)=0$.
+:::
+
+In principle, this is all we need for classical kinematics.^[I've glossed over a lot of details on reference frames; in particular we can rotate our perspective, mixing $x$, $y$, and $z$ together. We'll discuss rotational dynamics in more detail in a later chapter; it's rather too in-depth for now.] The rest is applying these ideas, perhaps best illustrated with an example.
+
+:::: {#nte-example-uniform-circular .example}
+# Uniform circular motion
+A particle has position
+$$\mathbf{x}(t)=(r\cos\omega t,r\sin\omega t,0)$$
+Calculate its velocity and acceleration vectors.
+
+::: {.soln}
+We take one time derivative to get
+$$\mathbf{v}(t)=(-r\omega\sin\omega t,r\omega\cos\omega t,0)$$
+Of note (and you should check this yourself), $\mathbf{x}$ and $\mathbf{v}$ are perpendicular to each other! This makes sense, since the particle is moving in a circle, so $\mathbf{v}$ should point tangentially along the circle's circumference, which is perpendicular to the radius at any point. We can take another derivative to get
+$$\mathbf{a}(t)=(-r\omega^2\cos\omega t,-r\omega^2\sin\omega t,0)=\omega^2\mathbf{x}(t)$$
+This is even more remarkable; the acceleration always points directly opposite to the position vector, which is to say it points *inwards* towards the center of the circle! This is a [centripetal]{.kw}^[Latin for center-seeking.] acceleration.
+:::
+
+::::
+
+## Exercises
+
+:::: {#exr-kinematic-equations}
+# Kinematic equations
+A particle is moving in one dimension with constant acceleration $a$ and with position and velocity at time $t=0$ of $x_0$ and $v_0$, respectively. Prove the following equations:
+$$\begin{aligned}
+v(t) & = v_0+at \\
+x(t) & = x_0+v_0t+\frac{1}{2}at^2 \\
+v(t)^2 & = v_0^2+2a(x(t)-x_0) \\
+x(t) & = x_0+\left(\frac{v_0+v(t)}{2}\right)t
+\end{aligned}$$
+
+::: {.soln}
+The first and second equations are proven in a manner similar to @nte-example-vel-to-pos by integrating the acceleration once and twice respectively. To prove the third equation, we can take the RHS and substitute the second and first equations to get
+$$v_0^2+2a(x(t)-x_0)=v_0^2+2av_0t+a^2t^2=(v_0+at)^2=v(t)^2$$
+To prove the fourth equation, we first rearrange the third equation to get
+$$2a(x(t)-x_0)=v(t)^2-v_0^2=(v(t)+v_0)(v(t)-v_0)$$
+Substituting the first equation yields
+$$2a(x(t)-x_0)=(v_0+v(t))at$$
+and the result follows after dividing by $2a$ and rearranging.
+:::
+
+::::
+
+:::: {#exr-constant-jerk}
+A particle is moving in one dimension with constant *jerk* $j$ and with position, velocity, and acceleration at time $t=0$ of $x_0$, $v_0$, and $a_0$, respectively. Find an expression for $x(t)$.
+
+::: {.answer}
+$$x(t)=\frac{1}{6}jt^3+\frac{1}{2}a_0t^2+v_0t+x_0$$
+:::
+
+::: {.soln}
+We proceed similarly to @nte-example-vel-to-pos. We have
+$$\begin{aligned}
+a(t) & = \int j(t)\,dt=\int j\,dt=jt+a_0 \\
+v(t) & = \int a(t)\,dt=\frac{1}{2}jt^2+a_0t+v_0 \\
+x(t) & = \int v(t)\,dt=\frac{1}{6}jt^3+\frac{1}{2}a_0t^2+v_0t+x_0
+\end{aligned}$$
+Note the resemblance to the second kinematic equation. In particular, if the jerk is zero then it reduces to the second kinematic equation, since the acceleration is constant.
+:::
+
+::::
+
+:::: {#exr-uniform-circular}
+Consider the particle from @nte-example-uniform-circular.
+
+1. Find the magnitude of the particle's velocity.
+2. Find the magnitude of the particle's acceleration, both in terms of $\omega$ and in terms of $v=\|\mathbf{v}(t)\|$.
+
+::: {.answer}
+1. $\|\mathbf{v}(t)\|=r\omega$
+2. $\|\mathbf{a}(t)\|=r\omega^2=\frac{v^2}{r}$
+:::
+
+::: {.soln}
+The magnitude of velocity is equal to
+$$\sqrt{(-r\omega\sin\omega t)^2+(r\omega\cos\omega t)^2}=r\omega\sqrt{\sin^2\omega t+\cos^2\omega t}=r\omega$$
+The latter equality holds from the Pythagorean identities. The calculation for the acceleration in terms of $\omega$ follows similarly to get $r\omega^2$. Now, to eliminate the $\omega$ in the expression for acceleration, we can rewrite omega in terms of $v$ as $\omega=v/r$. Then we substitute
+$$a=r\omega^2=r\left(\frac{v}{r}\right)^2=\frac{v^2}{r}$$
+:::
+
+::::
+
+:::: {#exr-projectile-motion}
+# Projectile motion
+Under the influence of gravity, particles experience a constant acceleration of $\mathbf{a}(t)=(0,-g,0)$ for some constant $g$,^[Of course, gravity is *much* more complicated than this, even before we account for relativity. Again, simplifications --- this is approximately true near Earth's surface, which for most of us encompasses nearly all of our direct experience.] where $g\approx9.81\text{ m}/\text{s}^2$ on Earth’s surface. A particle is thrown from the origin at time $t=0$ with initial velocity $(v_0\cos\theta,v_0\sin\theta,0)$, where $v_0>0$ and $0<\theta\leq\pi/2$.
+
+1. What is the maximum height attained by the particle?
+2. What is the time of flight, i.e. when does $y=0$ for the first time after $t=0$?
+3. What is the range of the particle, i.e. what is $x$ after the time of flight?
+4. Given a fixed $v_0$, for what angle $\theta$ is the *maximum height* maximized? The *time of flight*? The *range*?
+
+::: {.answer}
+1. $\frac{v_0^2\sin^2\theta}{2g}$
+2. $\frac{2v_0\sin\theta}{g}$
+3. $\frac{v_0^2\sin2\theta}{g}$
+4. The maximum height and time of flight are both maximized at $\theta=\pi/2$. The range is maximized at $\theta=\pi/4$.
+:::
+
+::: {.soln}
+First, let's look at just the $y$ direction. Since we have constant acceleration, we can apply the second kinematic equation to get
+$$y(t)=v_0t\sin\theta-\frac{g}{2}t^2$$
+The maximum of this can be found with tools from high school algebra, or more tediously (but more generally) by taking the derivative and solving
+$$y'(t)=v_0\sin\theta-gt=0$$
+to get that the maximum height occurs at $t_m=v_0\sin\theta/g$. Then we substitute
+$$y(t_m)=\frac{v_0^2\sin^2\theta}{g}-\frac{v_0^2\sin^2\theta}{2g}=\frac{v_0^2\sin^2\theta}{2g}$$
+to get the maximum height. Now, the time of flight can be found by solving for $y(t)=0$. In particular,
+$$y(t)=t\left(v_0\sin\theta-\frac{g}{2}t\right)=0$$
+One root is $t=0$, which tells us what we already know, i.e. that the particle starts at $y=0$. The other root is
+$$t=\frac{2v_0\sin\theta}{g}$$
+which is our time of flight. To get the range from this, note that our velocity in the $x$ direction is *constant*, since the acceleration is zero. Thus, since we start at $x=0$, we can multiply the time of flight by the $x$-velocity to get the range
+$$\left(v_0\cos\theta\right)\left(\frac{2v_0\sin\theta}{g}\right)=\frac{2v_0^2\sin\theta\cos\theta}{g}=\frac{v_0^2\sin2\theta}{g}$$
+Finally, to maximize each of these, we note that $\sin$ and $\sin^2$ are both maximized when the argument is $\pi/2$. Thus, the maximum height and time of flight are both maximized at $\theta=\pi/2$, i.e. the particle is thrown straight upward. On the other hand, the range is maximized at $\theta=\pi/4$, i.e. the particle is thrown at a 45-degree angle, being a compromise between maximizing the horizontal velocity and the time that the particle has to travel.
+
+As one final note, we've kept $v_0$ constant through this problem, but if we vary both $v_0$ and $\theta$, we can actually get *any* combination of range and time of flight we desire. A version of this is used by some modern artillery systems with the technique of multiple round simultaneous impact (MRSI), which allow a single gun to fire multiple shells that hit a target at the same time, reducing the amount of time a target has to take cover and therefore increasing casualties.
+:::
+
+::::
+
+:::: {#exr-not-uniform-circular}
+A particle has position
+$$\mathbf{x}(t)=(vt\cos\omega t,vt\sin\omega t,0)$$
+for constants $v$ and $\omega$. Find its velocity and acceleration.
+
+::: {.answer}
+$$\begin{align}
+\mathbf{v}(t) & = (v\cos\omega t-v\omega t\sin\omega t,v\sin\omega t+v\omega t\cos\omega t,0) \\
+\mathbf{a}(t) & = (-2v\omega\sin\omega t-v\omega t\cos\omega t,2v\omega\cos\omega t-v\omega t\sin\omega t,0)
+\end{align}$$
+:::
+
+::: {.soln}
+Taking the derivative and making use of the product rule,
+$$\begin{align}
+\mathbf{v}(t) & = \frac{d}{dt}\mathbf{x}(t) \\
+& = \frac{d}{dt}\mathbf{x}(t)=(vt\cos\omega t,vt\sin\omega t,0) \\
+& = (v\cos\omega t-v\omega t\sin\omega t,v\sin\omega t+v\omega t\cos\omega t,0) \\
+& = (v\cos\omega t,v\sin\omega t,0)+(-v\omega t\sin\omega t,v\omega t\cos\omega t,0)
+\end{align}$$
+I've split out some terms for convenience; let's pause for a moment and interpret this. The first term is parallel to $\mathbf{x}(t)$, and it represents the fact that the particle is moving outwards at a steady rate; indeed, at time $t$, the particle is at distance $vt$ from the origin, and the magnitude of the first term of the velocity is $v$. The second term looks very much like the velocity in uniform circular motion --- in fact, it's identical if we replace $vt$ with $r$! This represents the motion of the particle along an ever-expanding circle; as the circle gets bigger, it has to move faster and faster.
+
+Now taking another derivative,
+$$\begin{align}
+\mathbf{a}(t) & = \frac{d}{dt}\mathbf{v}(t) \\
+& = \frac{d}{dt}(v\cos\omega t,v\sin\omega t,0)+\frac{d}{dt}(-v\omega t\sin\omega t,v\omega t\cos\omega t,0) \\
+& = (-v\omega\sin\omega t,v\omega\cos\omega t,0) \\
+& \qquad+(-v\omega\sin\omega t-v\omega^2t\cos\omega t,v\omega\cos\omega^2t-v\omega t\sin\omega t,0) \\
+& = (-2v\omega\sin\omega t-v\omega^2t\cos\omega t,2v\omega\cos\omega^2t-v\omega t\sin\omega t,0) \\
+& = (-2v\omega\sin\omega t,2v\omega\cos\omega t,0)+(-v\omega^2t\cos\omega t,-v\omega^2t\sin\omega t,0)
+\end{align}$$
+Like before, the second term corresponds to the centripetal acceleration. The first term requires a little more care. The direction makes sense: the velocity of the particle is increasing, so we expect there to be a tangential acceleration. However, it's double what we would have if the particle were just increasing in velocity along a circle. But recall that the particle is also moving outward, and while that component of velocity has constant magnitude, its direction is constantly changing, which contributes to the acceleration! As it turns out, the this effect is identical in direction and magnitude to the effect of the increasing tangential velocity, hence the factor of two.
+:::
+
+::::
+
+:::: {#exr-cylindrical-kinematics}
+# Kinematics in cylindrical coordinates
+Consider a particle's position in cylindrical coordinates $(\rho,\varphi,z)$. The unit vectors $\hat{r}$, $\hat{\theta}$, and $\hat{z}$ point in the direction of increasing values of each coordinate.
+
+1. Find the velocity and acceleration of the particle in terms of the unit vectors, the coordinates, and the derivatives of the coordinates.
+2. Confirm this result using @nte-example-uniform-circular and @exr-not-uniform-circular.
+
+::: {.answer}
+$$\begin{align}
+\mathbf{v}(t) & = \dot{\rho}\hat{\rho}+\rho\dot{\varphi}\hat{\varphi}+\dot{z}\hat{z} \\
+\mathbf{a}(t) & = (\ddot{\rho}-\rho\dot{\varphi}^2)\hat{\rho}+(\rho\ddot{\varphi}+2\dot{\rho}\dot{\varphi})\hat{\varphi}+\ddot{z}\hat{z}
+\end{align}$$
+:::
+
+::: {.soln}
+The equivalents in Cartesian coordinates are
+$$\begin{align}
+\mathbf{v} & = \dot{x}\hat{x}+\dot{y}\hat{y}+\dot{z}\hat{z} \\
+\mathbf{a} & = \ddot{x}\hat{x}+\ddot{y}\hat{y}+\ddot{z}\hat{z}
+\end{align}$$
+$z$ is unchanged, so we only need to eliminate the $x$s and $y$s. The derivatives of $x$ and $y$ can be found by differentiating their usual relation with $\rho$ and $\varphi$, namely
+$$\begin{align}
+\dot{x} & = \frac{d}{dt}\rho\cos\varphi \\
+& = \dot{\rho}\cos\varphi-\rho\dot{\varphi}\sin\varphi \\
+\ddot{x} & = \frac{d}{dt}(\dot{\rho}\cos\varphi-\rho\dot{\varphi}\sin\varphi) \\
+& = (\ddot{\rho}-\rho\dot{\varphi}^2)\cos\varphi-(\rho\ddot{\varphi}+2\dot{\rho}\dot{\varphi})\sin\varphi \\
+\dot{y} & = \frac{d}{dt}\rho\sin\varphi \\
+& = \dot{\rho}\sin\varphi+\rho\dot{\varphi}\cos\varphi \\
+\ddot{y} & = \frac{d}{dt}(\dot{\rho}\sin\varphi+\rho\dot{\varphi}\cos\varphi) \\
+& = (\ddot{\rho}-\rho\dot{\varphi}^2)\sin\varphi+(\rho\ddot{\varphi}+2\dot{\rho}\dot{\varphi})\cos\varphi
+\end{align}$$
+The unit vector relations can be found geometrically. In fact, $\hat{\rho}$ and $\hat{\varphi}$ are just $\hat{x}$ and $\hat{y}$ rotated by an angle of $\varphi$, so we have
+$$\begin{align}
+\hat{x} & = \cos\varphi\hat{\rho}-\sin\varphi\hat{\varphi} \\
+\hat{y} & = \sin\varphi\hat{\rho}+\cos\varphi\hat{\varphi}
+\end{align}$$
+Substituting all of this into the original expressions, we get
+$$\begin{align}
+\mathbf{v} & = \dot{x}\hat{x}+\dot{y}\hat{y}+\dot{z}\hat{z} \\
+& = (\dot{\rho}\cos\varphi-\rho\dot{\varphi}\sin\varphi)(\cos\varphi\hat{\rho}-\sin\varphi\hat{\varphi}) \\
+& \qquad+(\dot{\rho}\sin\varphi+\rho\dot{\varphi}\cos\varphi)(\sin\varphi\hat{\rho}+\cos\varphi\hat{\varphi})+\dot{z}\hat{z} \\
+& = \dot{\rho}(\cos^2\varphi+\sin^2\varphi)\hat{\rho}+\rho\dot{\varphi}(\sin^2\varphi+\cos^2\varphi)\hat{\varphi}+\dot{z}\hat{z} \\
+& = \dot{\rho}\hat{\rho}+\rho\dot{\varphi}\hat{\varphi}+\dot{z}\hat{z} \\
+\mathbf{a} & = \ddot{x}\hat{x}+\ddot{y}\hat{y}+\ddot{z}\hat{z} \\
+& = ((\ddot{\rho}-\rho\dot{\varphi}^2)\cos\varphi-(\rho\ddot{\varphi}+2\dot{\rho}\dot{\varphi})\sin\varphi)(\cos\varphi\hat{\rho}-\sin\varphi\hat{\varphi}) \\
+& \qquad+((\ddot{\rho}-\rho\dot{\varphi}^2)\sin\varphi+(\rho\ddot{\varphi}+2\dot{\rho}\dot{\varphi})\cos\varphi)(\sin\varphi\hat{\rho}+\cos\varphi\hat{\varphi})+\ddot{z}\hat{z} \\
+& = (\ddot{\rho}-\rho\dot{\varphi}^2)(\cos^2\varphi+\sin^2\varphi)\hat{\rho}+(\rho\ddot{\varphi}+2\dot{\rho}\dot{\varphi})(\sin^2\varphi+\cos^2\varphi)\hat{\varphi}+\ddot{z}\hat{z} \\
+& = (\ddot{\rho}-\rho\dot{\varphi}^2)\hat{\rho}+(\rho\ddot{\varphi}+2\dot{\rho}\dot{\varphi})\hat{\varphi}+\ddot{z}\hat{z}
+\end{align}$$
+Now to apply these to the two cases. For uniform circular motion, we have that $\rho(t)=r$, $\varphi(t)=\omega t$\, and $z(t)=0$. Thus, we have
+$$\begin{align}
+\mathbf{v}(t) & = \dot{\rho}\hat{\rho}+\rho\dot{\varphi}\hat{\varphi}+\dot{z}\hat{z} \\
+& = r\omega\hat{\phi} \\
+\mathbf{a}(t) & = (\ddot{\rho}-\rho\dot{\varphi}^2)\hat{\rho}+(\rho\ddot{\varphi}+2\dot{\rho}\dot{\varphi})\hat{\varphi}+\ddot{z}\hat{z} \\
+& = -r\omega^2\hat{\rho}
+\end{align}$$
+These give us the correct magnitudes and directions. For the modified circular motion, we have that $\rho(t)=vt$, $\varphi(t)=\omega t$\, and $z(t)=0$. Thus, we have
+$$\begin{align}
+\mathbf{v}(t) & = \dot{\rho}\hat{\rho}+\rho\dot{\varphi}\hat{\varphi}+\dot{z}\hat{z} \\
+& = v\hat{\rho}+v\omega t\hat{\varphi} \\
+\mathbf{a}(t) & = (\ddot{\rho}-\rho\dot{\varphi}^2)\hat{\rho}+(\rho\ddot{\varphi}+2\dot{\rho}\dot{\varphi})\hat{\varphi}+\ddot{z}\hat{z} \\
+& = -v\omega^2t\hat{\rho}+2v\omega\hat{\varphi}
+\end{align}$$
+We can check that the two terms in each align with the tangential and radial terms we identified when solving in Cartesian coordinates.
+
+Observe in the latter case that what was originally a rather verbose calculation has been reduced to something quite straightforward. Of course the derivation of the velocity and acceleration expressions was also quite verbose, but once you have such an expression, it can be easily reused where appropriate, in this case for setups with an obvious rotational symmetry.
+:::
+
+::::

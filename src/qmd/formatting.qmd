@@ -4,7 +4,7 @@
 <div class="epigraph-wrapper clearfix">
   <figure class="text-end w-50 float-end">
     <blockquote class="blockquote">
-      <p>Keep putting it in the boxes. Then, keep it in the boxes. Don’t steal. This isn’t hard. Stop saying it is.</p>
+      <p>Keep putting it in the boxes. Then, keep it in the boxes. Don't steal. This isn't hard. Stop saying it is.</p>
     </blockquote>
     <hr>
     <figcaption>
