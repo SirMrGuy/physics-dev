@@ -25,6 +25,7 @@ book:
   
 
 bibliography: src/references.bib
+csl: src/chicago-author-date.csl
 nocite: "@*"
 
 format:

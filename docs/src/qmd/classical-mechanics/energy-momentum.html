@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>3&nbsp; Energy and Momentum – Unnamed Physics Notes</title>
+<title>3&nbsp; Momentum and Energy – Unnamed Physics Notes</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -252,7 +252,7 @@ div.callout-theorem.callout-style-default .callout-icon::before, div.callout-the
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../src/qmd/classical-mechanics/cm-part.html">I. Classical Mechanics</a></li><li class="breadcrumb-item"><a href="../../../src/qmd/classical-mechanics/energy-momentum.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Energy and Momentum</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../src/qmd/classical-mechanics/cm-part.html">I. Classical Mechanics</a></li><li class="breadcrumb-item"><a href="../../../src/qmd/classical-mechanics/energy-momentum.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Momentum and Energy</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -307,7 +307,7 @@ div.callout-theorem.callout-style-default .callout-icon::before, div.callout-the
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../src/qmd/classical-mechanics/energy-momentum.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Energy and Momentum</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Momentum and Energy</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -368,8 +368,8 @@ div.callout-theorem.callout-style-default .callout-icon::before, div.callout-the
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#section-1" id="toc-section-1" class="nav-link active" data-scroll-target="#section-1"><span class="header-section-number">3.1</span> section 1</a></li>
-  <li><a href="#section-2" id="toc-section-2" class="nav-link" data-scroll-target="#section-2"><span class="header-section-number">3.2</span> section 2</a></li>
+  <li><a href="#momentum" id="toc-momentum" class="nav-link active" data-scroll-target="#momentum"><span class="header-section-number">3.1</span> Momentum</a></li>
+  <li><a href="#energy" id="toc-energy" class="nav-link" data-scroll-target="#energy"><span class="header-section-number">3.2</span> Energy</a></li>
   <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">3.3</span> Exercises</a></li>
   </ul>
 </nav>
@@ -377,9 +377,9 @@ div.callout-theorem.callout-style-default .callout-icon::before, div.callout-the
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../src/qmd/classical-mechanics/cm-part.html">I. Classical Mechanics</a></li><li class="breadcrumb-item"><a href="../../../src/qmd/classical-mechanics/energy-momentum.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Energy and Momentum</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../src/qmd/classical-mechanics/cm-part.html">I. Classical Mechanics</a></li><li class="breadcrumb-item"><a href="../../../src/qmd/classical-mechanics/energy-momentum.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Momentum and Energy</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Energy and Momentum</span></h1>
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Momentum and Energy</span></h1>
 </div>
 
 
@@ -409,20 +409,21 @@ div.callout-theorem.callout-style-default .callout-icon::before, div.callout-the
     </figcaption>
   </figure>
 </div>
-<p>preamble</p>
-<section id="section-1" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="section-1"><span class="header-section-number">3.1</span> section 1</h2>
+<p>In <a href="dynamics.html#exr-blocks-sliding" class="quarto-xref"><span>2.2</span></a>, we encountered a curious occurrence: somehow, the answer proved to be independent of the precise dynamics of the system, and was determined by the initial state and some known features of the end state! Not every problem is like this, but the elegance of the answer would seem to imply some deeper physics is at play here. Perhaps, with the correct defintions, we can identify some useful physical properties that will help us with setups like this.</p>
+<p>Energy and momentum, the stars of this chapter, are the quantities we desire. They’re not only important theoretical concepts, but also incredibly useful tools for analyzing physical systems that would be difficult or intractable to solve with an approach based purely on forces and Newton’s laws.</p>
+<section id="momentum" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="momentum"><span class="header-section-number">3.1</span> Momentum</h2>
 </section>
-<section id="section-2" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="section-2"><span class="header-section-number">3.2</span> section 2</h2>
+<section id="energy" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="energy"><span class="header-section-number">3.2</span> Energy</h2>
 </section>
 <section id="exercises" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="exercises"><span class="header-section-number">3.3</span> Exercises</h2>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
-<div id="ref-knuth84" class="csl-entry" role="listitem">
-Knuth, Donald E. 1984. <span>“Literate Programming.”</span> <em>Comput. J.</em> (USA) 27 (2): 97–111. <a href="https://doi.org/10.1093/comjnl/27.2.97">https://doi.org/10.1093/comjnl/27.2.97</a>.
+<div id="ref-halliday-resnick" class="csl-entry" role="listitem">
+Halliday, David, Robert Resnick, and Jearl Walker. 2014. <em>Fundamentals of Physics</em>. 10th ed. Wiley.
 </div>
 </div>
 </section>

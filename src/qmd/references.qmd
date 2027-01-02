@@ -1,6 +1,8 @@
 # References {.unnumbered}
 
-This is just the default reference page that comes with the Quarto tutorial.
+This is a list of every textbook that I consulted (or plan on consulting) in the course of writing these notes, approximately in order of the chapters they correspond to. There are many more resources such as websites, Wikipedia, MIT OCW, etc. that I consulted as well that I couldn’t hope to list comprehensively, as well as a number of textbooks I’ve read in the past that I did not reference specifically for this project but which undoubtedly have left their mark.
+
+These citations are keyed to the chapter order in these notes, so earlier chapters use textbooks earlier in the list.
 
 ::: {#refs}
 :::

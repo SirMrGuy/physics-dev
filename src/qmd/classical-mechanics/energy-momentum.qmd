@@ -1,4 +1,4 @@
-# Energy and Momentum
+# Momentum and Energy
 
 ```{=html}
 <div class="epigraph-wrapper clearfix">
@@ -16,10 +16,12 @@
 </div>
 ```
 
-preamble
+In @exr-blocks-sliding, we encountered a curious occurrence: somehow, the answer proved to be independent of the precise dynamics of the system, and was determined by the initial state and some known features of the end state! Not every problem is like this, but the elegance of the answer would seem to imply some deeper physics is at play here. Perhaps, with the correct defintions, we can identify some useful physical properties that will help us with setups like this.
 
-## section 1
+Energy and momentum, the stars of this chapter, are the quantities we desire. They're not only important theoretical concepts, but also incredibly useful tools for analyzing physical systems that would be difficult or intractable to solve with an approach based purely on forces and Newton's laws.
 
-## section 2
+## Momentum
+
+## Energy
 
 ## Exercises

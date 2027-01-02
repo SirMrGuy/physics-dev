@@ -21,21 +21,99 @@ Enter Isaac Newton and his theory of classical mechanics, primarily published in
 
 ## Mass and Force
 
+Along with length and time, we have a new SI base unit and corresponding base quantity to throw into the mix, completing the main trio we'll encounter in classical mechanics.^[The other four, in (my personal opinion) increasing order of arcaneness, are amperes (electrical current), kelvin (temperature), moles (amount of substance), and candela (luminous intensity).] Unfortunately, like length and time, we'll have to settle for a definition that is not very satisfactory.
+
+::: {#nte-def-mass .definition}
+# Mass
+[Mass]{.kw} measures the inertia of an object. The SI unit of mass is the [kilogram]{.kw}(abbreviated as $\text{kg}$).
+:::
+
+::: {#nte-rmk-kilogram-base .remark}
+Note that, unlike the other base units, by convention we include the kilo- prefix in the base unit. We use the kilogram as the base unit and not the gram is due to historical reasons;^[Specifically, some chicanery during the French Revolution as the metric system was being developed led to the gram superseding the *grave*, itself a newly-introduced unit equivalent to the modern kilogram before being phased out to make the naming consistent. The kilogram ultimately prevailed as the standard, since it was a far more practical quantity to use than the gram in the late eighteenth century, and that precedent stuck.] nevertheless, we can still define units such as the milligram by adding prefixes to the gram.^[Although I've never seen anyone use megagrams or anything higher. Incidentally, a metric ton is equal to one megagram.]
+:::
+
+This definition begs the question: what is inertia? Loosely, it's how much an object resists being accelerated. We'll make this definition more precise soon, but for now allow your intuition to carry you about what it means for something to have more mass or less, when the object consists of more or less "stuff."
+
+Mass can be blended with our two other quantities in various ways, two of which I'll introduce now. The first will be relevant as we evolve beyond just analyzing point particles.
+
+::: {#nte-def-density .definition}
+# Density
+[Density]{.kw} measures the amount of mass per unit volume. Density is typically denoted with $\rho$ and is measured in $\text{kg}/\text{m}^3$.
+
+Similarly, we can define [surface density]{.kw} (or [areal density]{.kw}), the amount of mass per unit area, and [linear density]{.kw}, the amount of mass per unit length. These are respectively denoted $\sigma$ and $\lambda$, and are measured in $\text{kg}/\text{m}^2$ and $\text{kg}/\text{m}$.
+:::
+
+Usually these densities will appear in the context of integrals, either to calculate mass or other derived quantities.
+
+::: {#nte-example-linear-density .example}
+A one meter long rope has density $\lambda(x)=cx^2$, where $0\leq x\leq1\text{ m}$ and $c=1\text{ kg}/{m}^3$. Find the total mass of the rope.
+
+---
+
+**Solution.** Consider a small segment of rope with length $dx$. This segment of rope has mass $\lambda(x)\,dx$, so we can integrate to get
+$$m=\int dm=\int_0^1\lambda(x)\,dx=\int_0^1x^2\,dx=\frac{1}{3}$$
+Note that I've elided the units here, but you should confirm that the units all line up.
+:::
+
+The other quantity is central to Newton's laws.
+
+::: {#nte-def-force .definition}
+# Force
+A [force]{.kw} is an action that causes an object's velocity to change. The SI unit of force is the [newton]{.kw} (abbreviated as $\text{N}$).
+:::
+
+How newtons are related to our other units should become apparent soon --- in fact, this is @nte-question-newton-unit. In any case, I'll depend again on your intuition; you exert a force when you push or pull something. Physical phenomena of all sorts are typically described by various laws that describe the forces involved in those phenomena, and it's the role of Newton's laws to describe how these force laws produce motion.
+
+## Galilean Relativity
+
+We've previously encountered reference frames in our discussion of kinematics. Now we bring them back to the forefront.
+
+::: {#nte-def-galilean-transformation .definition}
+# Galilean transformations
+A [Galilean transformation]{.kw} is a transformation between two reference frames that are moving with a constant relative velocity. In one dimension, these take the form of a map
+$$x\mapsto x-vt$$
+:::
+
+::: {#nte-rmk-galilean-group .remark}
+If you're familiar with group theory, the set of Galilean transformations in three dimensions form a ten-dimensional Lie group $\text{Gal}(3)$, consisting of rotations, translations, and *boosts* of relative velocity. Each contributes three dimensions in space, plus one dimension for time translation.
+:::
+
+What's the role of these transformations? We refer to a reference frame in which Newton's laws hold as an [inertial reference frame]{.kw}. It turns out that any reference frame related to an inertial reference frame by a Galilean transformation is also inertial, first posited (though of course in more primitive language) by Galileo in 1632.^[Specifically, in his book *Dialogue Concerning the Two Chief World Systems*. Galileo introduces a thought experiment, arguing that someone on board a ship can do no experiment to determine the velocity of the ship, including determining whether it is moving or not. This was used as an analogy to rebut skeptics of Copernicus's heliocentric model of the Solar System, demonstrating that it's plausible that the Earth is traveling at great speed around the Sun despite our not noticing.] It's a tacit assumption in classical mechanics that at least one such inertial reference frame exists, though of course as we can see this implies the existence of infinitely many inertial reference frames.
+
 ## Newton's Laws
 
-No more preamble --- it's time to introduce Newton's three laws. 
+No more dithering --- it's time to introduce Newton's three laws. Text from Andrew Motte's translation is included, followed by my take at a more modern phrasing.
 
 ### Newton's First Law
+
+We'll mostly glide past the first law, since from a modern perspective it's mostly redundant with the second, but it's included for completeness.
+
+::: {#nte-law-newton-first .law}
+# Newton's first law
+*Every body perseveres in its state of rest, or of uniform motion in a right line, unless it is compelled to change that state by forces impressed thereon.*
+
+An object will remain traveling at constant velocity unless a force is applied to it.
+:::
+
+::: {#nte-rmk-newton-first .remark}
+Some people have taken to interpreting the first law as a *definition* of inertial reference frames, but I personally find this to be a stretch. I think it's more likely that Newton included the first law for emphasis before generalizing it in the second, since the idea that the natural state of an object is to continue its motion was hardly a given --- see the footnotes. Still, Newton's first law isn't bad as an operational definition of an inertial reference frame.
+:::
 
 ### Newton's Second Law
 
 ::: {#nte-law-newton-second .law}
 # Newton's second law
+*The alteration of motion is ever proportional to the motive force impressed; and is made in the direction of the right line in which that force is impressed.*
+
 The acceleration an object experience is proportional to the total force applied to it. Specifically, for an object with mass $m$,
 $$\mathbf{F}_\text{net}=m\mathbf{a}$$
 :::
 
-The second law relates acceleration to force, letting us bridge between various force laws and the kinematics they imply.
+The second law relates acceleration to force, letting us bridge between various force laws and the kinematics they imply. Note that Newton's first law (at least, in my interpretation) is a corollary of the second by substituting $\mathbf{F}_\text{net}=0$; in such a case, any forces cancel out and are in [equilibrium]{.kw}.
+
+::: {#nte-question-newton-unit .question}
+What units do newtons have in terms of kilograms, meters, and seconds?
+:::
 
 Again, the framing here is important --- it is the force that causes the acceleration, and so when calculating the motion of an object we will generally first calculate the force by other means and from there calculate the acceleration. We will sometimes go in the other direction, in particular when the acceleration is known to be zero, but the fact that the acceleration is zero doesn't *cause* the net force to be zero so much as it *constrains* it.^[This is, admittedly, a bit pedantic, but I want to avoid making the definition of force seem circular. It's potentially a subtle distinction, but to analogize: if your car isn't moving, then you know it's out of gas, but its lack of motion didn't somehow cause the gas to disappear --- the causation runs the other way.]
 
@@ -43,12 +121,12 @@ Again, the framing here is important --- it is the force that causes the acceler
 
 ::: {#nte-law-newton-third .law}
 # Newton's third law
-Every force has an equal and opposite reaction.
+*To every action there is always opposed an equal reaction: or the mutual actions of two bodies upon each other are always equal, and directed to contrary parts.*
+
+Every force applied by one object to another has a equal and opposite force applied by the second object on the first.
 :::
 
-Note that this law does *not* mean that an object will always experience forces in pairs; after all, taken literally, that would mean the net force is always zero, and nothing would ever accelerate! A force and its reaction apply to *different* objects. As a familiar example, if we bring two magnets together, they will interact in some way. Newton's third law asserts that whatever force the first magnet applies to the second is exactly matched by the force the second magnet applies to the first. Indeed, *all* forces have a corresponding force.
-
-## Galilean Relativity
+Note that this law does *not* mean that an object will always experience forces in pairs; after all, taken literally, that would mean the net force is always zero, and nothing would ever accelerate! A force and its reaction apply to *different* objects. As a familiar example, if we bring two magnets together, they will interact in some way. Newton's third law asserts that whatever force the first magnet applies to the second is exactly matched by the force the second magnet applies to the first. Indeed, the third law asserts that *all* forces have a corresponding force.
 
 ## Force Laws
 
@@ -61,6 +139,12 @@ There are really two separate, though related, ways we'll encounter gravity in c
 ::: {#nte-law-surface-gravity .law}
 # Surface gravity
 Objects near the Earth's surface experience a gravitational force that points downwards with magnitude $mg$, where $m$ is the object's mass and $g$ (often referred to as [little g]{.kw}) is the acceleration due to gravity.
+:::
+
+This force is the [weight]{.kw} of the object. Note that weight and mass are proportional near the Earth's surface, which is why they are often conflated.
+
+::: {#nte-question-little-g-projectile .question}
+Convince yourself that the kinematics described in @exr-projectile-motion follows from this definition of gravity.
 :::
 
 More generally, gravity obeys an inverse square law.
@@ -78,21 +162,16 @@ Check that the units of $G$ are correct using the gravitational force law.
 
 This law was also derived by Newton in the *Principia* from astronomical data. The recognition that the gravity we experience on the surface of the Earth is in fact the same phenomenon that governs the motion of the planets around the sun was a tremendous achievement.^[I've seen this referred to as the "first great unification" in many sources, but I can't quite pin down who originated the phrase. The earliest source I could find from a cursory search is in Fritz Rohrlich's *From Paradox to Reality* from 1989, but I can't rule out the possiblity it may have arisen elsewhere.]
 
-:::: {#nte-example-gravitation-unification .example}
+::: {#nte-example-gravitation-unification .example}
 The radius of the Earth is $6371\text{ km}$, and the acceleration due to gravity is $9.81\text{ m}/\text{s}^2$. Assuming that the entire mass of the Earth is concentrated at its center (a bizarre assumption that will be justified in @exr-shell-theorem), calculate the Earth's mass.
 
-::: {.answer}
-$5.97\times10^{24}\text{ kg}$
-:::
+---
 
-::: {.soln}
-Let the mass and radius of Earth be $M$ and $R$. Let's also suppose we have a *test mass*, an object with some arbitrary mass $m$ that we'll use to measure the force. Then, we have the force is equal to
+**Solution.** Let the mass and radius of Earth be $M$ and $R$. Let's also suppose we have a *test mass*, an object with some arbitrary mass $m$ that we'll use to measure the force. Then, we have the force is equal to
 $$F=\frac{GMm}{R^2}=mg$$
 Note that $m$ cancels, which is why we could give it an arbitrary value. We can rearrange to get
 $$M=\frac{gR^2}{G}=\frac{(9.81\text{ m}/\text{s}^2)(6.371\times10^6\text{ m})}{6.674\times10^{-11}\text{ m}^3\text{kg}^{-1}\text{s}^{-2}}=5.97\times10^{24}\text{ kg}$$
 :::
-
-::::
 
 ::: {#nte-remark-inertial-gravitational-mass .remark}
 You might not have given the appearance of $m$ in these force laws any thought, but it turns out this is a rare and profound occurrence; we'll see remarkably few other instances of this with other forces. The fact that [inertial mass]{.kw}, the mass that appears in Newton's second law, is equivalent to [gravitational mass]{.kw}, the mass that appears in gravitational force laws, seems like a remarkable coincidence. It's this coincidence that is ultimately at the root of Einstein's theory of general relativity, though it'll take quite a few more logical leaps to get there. Einstein didn't achieve his fame for nothing, after all!
@@ -100,19 +179,287 @@ You might not have given the appearance of $m$ in these force laws any thought, 
 
 ### Tension
 
+Ropes and similar objects can exert a [tension]{.kw} force on objects attached to either end, pulling the ends together. Unless otherwise specified, we'll generally consider ideal ropes to have zero mass and a fixed length. Such ropes exert their tension force exactly in the direction along the rope. Thus, an object hanging under a vertical rope will have a tension force applied to it that points directly upward.
+
+::: {#nte-example-constant-tension .example}
+Show that the tension is constant in a straight ideal rope.
+
+---
+
+**Solution.** Consider a small segment in the middle of the rope, and what forces are being applied to it on either end. We know that the rope is massless, so unless the net force is zero, if we try to solve for the acceleration we end up dividing by zero!^[If you want to be formal about this, you can consider the limit as the mass of the rope approaches zero, in which case the acceleration increases without bound.] So the net force on this segment of rope is zero, and so the tension forces pulling it in either direction must be equal. This applies to *any* segment of rope, so we must have that the tension is constant through the whole rope.
+:::
+
+Ropes can also be redirected with [pulleys]{.kw}, essentially a wheel that the rope can loop around. Around an ideal pulley, the tension is still constant, with an extension of the previous argument. In scenarios with pulleys, the fact that an ideal rope does not stretch really shines.
+
+::: {#nte-example-atwood-machine .example}
+# Atwood machine
+A pulley has two masses of mass $m$ and $2m$ hanging from either end of its rope.
+
+1. How much tension is there in the rope?
+2. What is the acceleration of each mass?
+
+---
+
+**Soluton.** The critical observation here is that, because the rope has constant length, the magnitude of the acceleration of each end of the rope must be the same; otherwise, the ends of the rope would be accelerating apart and the rope would stretch or shrink! Let the tension in the rope be $T$. Then the net acceleration on the mass $m$ is
+$$\frac{T-mg}{m}=\frac{T}{m}-g$$
+Likewise, the net acceleration on the mass $2m$ is
+$$\frac{T-2mg}{2m}=\frac{T}{2m}-g$$
+These accelerations have equal magnitude and, because of the pulley, opposite direction --- when one side goes up, the other goes down. Thus, we can equate
+$$\frac{T}{m}-g=g-\frac{T}{2m}$$
+Solving for $T$ gives us a tension of $4mg/3$. Substituting this into either acceleration expression yields
+$$a=\frac{T}{m}-g=\frac{4}{3}g-g=\frac{1}{3}g$$
+The mass $m$ is accelerating upwards at $g/3$, and the mass $2m$ is accelerating downwards at $g/3$.
+:::
+
 ### Normal Force
+
+A [normal force]{.kw} is a force that occurs when two surfaces are in contact that prevents the objects from pushing through each other. Such a force is normal (i.e. perpendicular) to the contact surface, hence the same. The fundamental origins of these forces is nuanced,^[The accepted explanation is that the force arises from the Pauli exclusion principle, which for our purposes roughly states that particles cannot be in the same position at the same time. Thus the atoms in the two surfaces cannot pass through each other, which manifests macroscopically as a force. This is largely from Elliott Lieb's analysis of the stability of matter in 1975.] but the appearance of some such force in classical mechanics is quite natural: if something is sitting on a table, there has to be *some* kind of force to oppose gravity to keep it stationary.
+
+::: {#nte-example-normal-third-law .example}
+An object is at rest on a table, experiencing an upwards normal force. According to Newton's third law, there must be an equal and opposite force to the normal force. What is it?
+
+---
+
+The reaction force is a normal force applied by the object onto the table, pushing it down. In other words, the object and table push against *each other*, forming a pair of forces for Newton's third law.
+
+It's tempting but wrong to identify the gravitational force on the object as the reaction force. It's true that these forces are equal and opposite in this situation, but it's easy to concoct scenario where this is not the case. For instance, if the table starts accelerating upwards (for instance, if we're in an elevator or an aircraft that is beginning an ascent), then we will have a normal force that is *greater* than the gravitational force pulling the object down. However, the normal forces exerted between the object and the table remain equal and opposite.
+:::
+
+Note that there isn't a single law governing the normal force; we only have the constraint that it should be perpendicular to the surface exerting the normal force. In practical terms, this means we'll often need to solve for the normal force based on physical constraints of the system, such as an object being restricted to move along a certain path despite other forces that may be acting upon it.
+
+::: {#nte-example-inclined-plane .example}
+A block is placed on a ramp that is at an angle of $\theta$ from the horizontal. What is the normal force exerted on the block by the ramp? What is the magnitude of the acceleration of the block?
+
+---
+
+**Solution.** Whatever the acceleration is, it ought to be parallel to the ramp's surface, since otherwise the block would either be jumping off the ramp or pushing into it. Therefore, the component of the acceleration perpendicular to the ramp's surface, and consequently the same component of the net force, must be zero.
+
+The only two forces acting on the block are gravity and the normal force. The component of the gravitational force perpendicular to the ramp's surface is equal to $mg\cos\theta$. Then, the normal force must be exactly equal to this, so $F_N=mg\cos\theta$.
+
+We are left with a net force of $mg\sin\theta$, pointing downwards along the ramp. Dividing by $m$ yields the acceleration, which is $g\sin\theta$.
+
+Let's do some sanity checks. If $\theta=0$, then the "ramp" is actually just a flat surface. In this case the normal force is $mg$ and the acceleration is zero, which makes sense since the block is sitting in place. If $\theta=\pi/2$, then the "ramp" is a vertical wall. The normal force is zero and the acceleration is $mg$, which make sense since in this case the block is essentially in freefall.
+:::
 
 ### Friction
 
+Like the normal force, [friction]{.kw} is a familiar force that defies a straightforward physical origin.^[For instance, it's still not totally understood why ice is slippery.] Nevertheless, we often make use of an empirical law for friction developed by 
+Charles-Augustin de Coulomb^[Better known for Coulomb's law in electrostatics.] that appears to work well in a variety of situations.
+
+::: {#nte-law-coulomb-friction .law}
+# Coulomb friction
+[Friction]{.kw} is a force that opposes the motion of an object. For two objects sliding against each other with nonzero relative velocity, we have the magnitude of friction
+$$F_\text{f}=\mu_k F_N$$
+where $F_N$ is the normal force between the two surfaces and $\mu_k$ is the [coefficient of kinetic friction]{.kw}. The direction of kinetic friction is exactly opposite the relative velocity of the two objects. For two objects in contact with zero relative velocity, we have
+$$F_\text{f}\leq\mu_s F_N$$
+where $\mu_s$ is the [coefficient of static friction]{.kw}. Static friction opposes the other forces applied to the objects such that their relative acceleration is zero if its magnitude can be high enough to do so.
+:::
+
+The coefficients of friction are empirical values that primarily depend on the materials that are in contact. For instance, ice on steel has a coefficient of static friction of about $0.03$, meaning an ice cube will slide very easily on a steel surface, while rubber on rubber has a coefficient of static friction that is well over $1$, meaning they do not slide easily.
+
+::: {#nte-example-inclined-plane-friction .example}
+We take the same setup as @nte-example-inclined-plane, but now the ramp has coefficients of friction $\mu_k=\mu_s=\mu$. What is the magnitude of the acceleration of the block?
+
+---
+
+**Solution.** Our analysis of gravity and the normal force is still valid, so those two result in a net force down the ramp of $mg\sin\theta$. The friction force must point up the ramp; whether static or kinetic friction, the friction force has magnitude at most $\mu mg\cos\theta$ from the normal force. If $\sin\theta>\mu\cos\theta$, then the block will slide down the ramp; otherwise, the friction is strong enough to keep the block in place. Rearranging gives us the cutoff as $\tan\theta>\mu$ for the block to slide. If $\tan\theta\leq\mu$, then the acceleration of the block is zero.
+
+If the block is sliding, then the magnitude of the net force on the block is
+$$mg\sin\theta-\mu mg\cos\theta=mg(\sin\theta-\mu\cos\theta)$$
+The magnitude of the acceleration is therefore $g(\sin\theta-\mu\cos\theta)$, and it is again directed down the ramp.
+:::
+
 ### Drag
+
+Like friction, [drag]{.kw} is a force that opposes the motion of objects. Instead of from surfaces in contact, it results from the air (or another fluid) pushing back on the object. Drag behaves differently in different situations, but one that is commonly used was developed by Lord Rayleigh.
+
+::: {#nte-law-rayleigh-drag .law}
+# Rayleigh drag
+The [drag]{.kw} on an object traveling through a fluid is
+$$F_d=\frac{1}{2}\rho c_dAv^2$$
+where $\rho$ is the density of the fluid, $A$ is the cross-sectional area in the direction of motion^[Technically, $A$ is a reference area which is *usually* the cross-sectional area, but can sometimes differ by convention. For instance, aircraft wings usually use the area of the wing and not the cross-section.] of the object, and $c_d$ is the coefficient of drag, a dimensionless quantity that depends on the shape of the object.
+:::
+
+The distinguishing feature is the quadratic dependence on velocity; this drag is sometimes called *quadratic drag* as a result.
+
+::: {#nte-example-terminal-velocity .example}
+# Terminal velocity
+A sphere with mass $1\text{ kg}$ and radius $0.1\text{ m}$ is falling through air with density $1.225\text{ kg}/\text{m}^3$. After falling for a long time, what will its velocity be? Take the coefficient of drag of a sphere to be $0.47$.
+
+---
+
+**Solution.** In the steady state, the sphere is in equilibrium, so the force of gravity is equal to the drag. Thus we have
+$$mg=\frac{1}{2}\rho c_dAv^2$$
+We can isolate $v$ and expand the area in terms of the radius to get
+$$v=\sqrt{\frac{2mg}{\rho c_d\pi R^2}}=33\text{ m}/\text{s}$$
+This is a case of the more general concept of [terminal velocity]{.kw}, the maximum speed an object will attain from freefall if it starts from rest and falls for a very long time. Denser and more streamlined objects have higher terminal velocities --- a rifle bullet can have a terminal velocity upwards of $90\text{ m}/\text{s}$, which is why shooting high into the sky can be dangerous when the bullets fall back down! (But of course, the bullets do *not* fall with as much speed as the muzzle velocity, as it would in the absence of drag.)
+:::
+
+## Equations of Motion
+
+Several of these force laws take the form of being functions of the position or velocity. When combined with Newton's second law, this yields a differential equation where we set the acceleration (multiplied by mass), itself the second derivative of position, equal to some function of position and velocity. This is an [equation of motion]{.kw}, which we can in principle solve to get the position, velocity, or any other aspect of the motion we desire.
+
+::: {#nte-example-arrow-drag .example}
+Suppose we are in an infinitely-long, air-filled tube in space, and we shoot an arrow along the tube at an initial velocity $v_0$. If the mass of the arrow is $m$ and drag on the arrow is equal to $kv^2$ for some constant $k$, find $x(t)$, the distance that the arrow travels in $t$ seconds after it is shot.
+
+---
+
+**Solution.** Drag is the only force acting on the arrow, so by Newton's second law we have
+$$-kv^2=ma=m\dot{v}$$
+This is a separable differential equation, so we have
+$$\begin{align}
+\int-k\,dt & = \int \frac{m}{v^2}\,dv \\
+\Rightarrow -kt & = -\frac{m}{v}+C \\
+\Rightarrow v & = \frac{m}{kt+C}
+\end{align}$$
+Substituting $t=0$ for the initial velocity, we have that $C=m/v_0$. We can integrate this to get
+$$x=\int v\,dt=\int\frac{m}{kt+m/v_0}\,dt=\frac{m}{k}\ln\left(kt+\frac{m}{v_0}\right)+C$$
+Again substituting $t=0$ for the initial position, we get that $C=-(m/k)\ln(m/v_0)$. Then, the expression reduces to
+$$x(t)=\frac{m}{k}\ln\left(\frac{kv_0}{m}t+1\right)$$
+Despite the drag, the arrow actually has infinite range! On the other hand, this would *not* be true if the drag were linear rather than quadratic in velocity.
+:::
+
+The equations of motion are not always so straightforward to solve analytically, and in many (if not most) cases they cannot be solved analytically at all! In such cases, we will have to resort to numerical methods for solving the equations of motion.
 
 ## Exercises
 
-::: {#exr-shell-theorem .exercise}
+:::: {#exr-block-and-tackle .exercise}
+# Block and tackle
+A [block and tackle]{.kw} is a device consisting of multiple pulleys with rope looped around them, used to make it easier to lift heavy objects (especially, though not exclusively, in nautical contexts). An object iwth weight $W$ is attached to an ideal double tackle as below. Find the minimum force on the loose end of the rope required to lift the object.
+
+::: {.answer}
+$W/4$
+:::
+
+::: {.soln}
+There are four rope segments directly pulling the weight up. Because we have an ideal rope, the tension in each of these is equal to each other as well as to the force on the loose end. Since we require four times the tension to be greater than $W$, the minimum force is $W/4$.
+:::
+
+::::
+
+:::: {#exr-blocks-sliding .exercise}
+A small block of mass $m$ is sliding to the right at velocity $v$ and with coefficient of friction $\mu$ on top of a large slab of mass $10m$, which in turn is at rest on a frictionless surface. Determine the velocity of the block and slab after a long time.
+
+::: {.answer}
+$v/11$
+:::
+
+::: {.soln}
+Friction is accelerating the block to the left, slowing it down. By Newton's third law, we have a reaction force, which is the force of friction on the slab from its motion relative to the block, pointing to the right and *speeding it up*. Let $F$ be the magnitude of this force, $t$ be the time it takes to reach the steady state, and $v_f$ be the final velocity. Then we have the system
+$$v_f=v-\frac{F}{m}t=\frac{F}{10m}t$$
+We can isolate $Ft/m=10v/11$, and we get $v_f=v/11$.
+
+Note that $\mu$ plays no role here: while it affects how long it takes until we reach the steady state, it does not affect what that state is!
+:::
+
+::::
+
+:::: {#exr-glide-ratio .exercise}
+# Glide ratio
+Gliders are aircraft that do not have onboard power sources --- they rely purely on aerodynamic forces to stay aloft. We can model a glider as an object that experiences three forces: gravity and drag, which we have already discussed, and [lift]{.kw}, which acts perpendicularly to the drag. The magnitude of the lift is determined by the [lift-to-drag ratio]{.kw}, equal to the magnitude of the lift divided by the magnitude of the drag, which can change depending on flight conditions. On the other hand, the [glide ratio]{.kw} is the horizontal distance traveled by the glider for a given loss of height in steady flight, i.e. with constant velocity. Show that the glide ratio is equal to the lift-to-drag ratio.
+
+::: {.soln}
+Let our glider be traveling with a velocity that is at an angle $\theta$ below the horizontal. Geometrically, the glide ratio is $\tan\theta$, which can be seen with a unit vector whose vertical and horizontal components have magnitude $-\sin\theta$ and $\cos\theta$ and taking their ratio.
+
+Let the drag and lift be $D$ and $L$. Because the drag opposes the velocity the drag is directed at an angle $\theta$ above the horizontal, and the lift is directed at an angle $\theta$ ahead of the vertical. Furthermore, because by assumption the glider is in equilibrium, the drag and lift vectors must add to a vector pointing upwards. These form a right triangle, and we conclude $L/D=\tan\theta$. Thus, the lift-to-drag ratio is equal to the glide ratio.
+:::
+
+::::
+
+:::: {#exr-iss-period .exercise}
+
+The International Space Station orbits at an altitude of about $418$ kilometers above the Earth's surface. Assuming that the orbit is circular, and using the same value for the radius of Earth as in @nte-example-gravitation-unification:
+
+1. What is the acceleration due to gravity from Earth at that altitude?
+2. How long does it take for the ISS to complete one full orbit?
+
+::: {.answer}
+1. $8.64\text{ m}/\text{s}^2$
+2. 3
+:::
+
+::: {.soln}
+Let the mass of Earth be $M$, the radius of Earth be $R$, and the altitude of the ISS be $h$. First, arguing on similar lines to @nte-example-gravitation-unification, we can get that on the Earth's surface
+$$g=\frac{GM}{R^2}$$
+Likewise, the gravitational acceleration at the altitude of the ISS is
+$$g'=\frac{GM}{(R+h)^2}=\frac{gR^2}{(R+h)^2}=8.64\text{ m}/\text{s}^2$$
+The reason that astronauts appear to be weightless is *not* that there is no gravity at their altitude; rather, the astronauts inside the ISS are falling *at the same rate* as the ISS itself. In other words, the astronauts are not accelerating relative to their surroundings, hence their appearance of weightlessness.
+
+From @exr-uniform-circular, we have that $v=\sqrt{g'(R+h)}$. The distance to travel is $2\pi(R+h)$, so the orbital period is
+$$\frac{2\pi(R+h)}{\sqrt{g'(R+h)}}=2\pi\sqrt{\frac{R+h}{g'}}=5570\text{ s}$$
+This is an orbital period of around $93$ minutes.
+:::
+
+::::
+
+:::: {#exr-cavendish-experiment .exercise}
+# Cavendish experiment
+You'll notice that the exponent in the gravitational constant is really small. Indeed, gravity is quite a weak force: though it's comparing apples to oranges, it may be instructive to note that the constant analogous to big G for electricity is around $9\times10^9$ in appropriate SI units.
+
+Over a century after the *Principia*, Henry Cavendish was the first to measure big G to a reasonable accuracy --- Cavendish actually set out to measure the mass of the Earth, though this is equivalent, which we saw in @nte-example-gravitation-unification. The experiment used the minute rotation (about 0.16 degrees) of a delicately-balanced rod to measure the gravitational force between lead spheres with respective masses $0.73\text{ kg}$ and $158\text{ kg}$, separated by a gap of $0.225\text{ m}$.
+
+1. Using the modern value of big G, calculate the force between the two spheres.
+2. If an object weighed as much as this force, what would its mass be?
+
+::: {.answer}
+1. $1.52\times10^{-7}\text{ N}$
+2. $1.55\times10^{-8}\text{ kg}$
+:::
+
+::: {.soln}
+The gravitational force is
+$$\begin{align}
+F & = \frac{Gm_1m_2}{r^2} \\
+& = \frac{(6.674\times10^{-11}\text{ m}^3\text{kg}^{-1}\text{s}^{-2})(0.73\text{ kg})(158\text{ kg})}{(0.225\text{ m})^2} \\
+& = 1.52\times10^{-7}\text{ N}
+\end{align}$$
+Interpreted as a weight, the corresponding mass satisfies
+$$m=\frac{F}{g}=\frac{1.52\times10^{-7}\text{ N}}{9.81\text{ m}/\text{s}^2}=1.55\times10^{-8}\text{ kg}$$
+This is about $1/65$ of a milligram, or around one percent of the mass of a snowflake. In other words, the gravitational force between the two spheres is about one percent of the force it would take to lift a snowflake! It should be no surprise, then, that big G remains one of the least-precisely measured physical constants: the best measurements are about a thousand times *less* precise than our measurements of the mass of the muon, an unstable particle that decays after just two microseconds.
+:::
+
+::::
+
+:::: {#exr-schiehallion-experiment .exercise}
+# Schiehallion experiment
+In 1774, British scientists led by Nevil Maskelyne set out to measure the mass of the Earth by measuring how much a hanging pendulum is deflected by the gravitational influence of a nearby mountain, whose mass could be calculated based on measured altitude data^[Some sources claim that Charles Hutton invented contour lines for this, although as far as I can tell there are plenty of antecedents, so "invented" is probably too strong a word.] and estimates of the density of rock.
+
+While the surveying and subsequent gravitational calculations by hand took years, we'll use a simplified model of Schiehallion. Assume that the mountain is a perfect cone one kilometer tall and four kilometers wide, with the pendulum positioned at the same altitude as the center of mass of the mountain. Furthermore, we will use the same density estimate that the original experiment used of $2500\text{ kg}/\text{m}^3$, and for simplicity let us approximate that the gravitational force can be calculated as though all of the mass is concentrated at the center of mass. Maskelyne measured a deflection of $11.6$ arcseconds,^[This deflection is around a quarter of the deflection from crossing to the other side of the mountain due to the curvature of the Earth, even in the absence of gravity!] or around $5.6\times10^{-5}$ radians. Based on this data, and taking the radius of the Earth to be the same as in @nte-example-gravitation-unification, find the mass of the Earth.
+
+::: {.answer}
+$3.4\times10^{24}\text{ kg}$
+:::
+
+::: {.soln}
+First we need to figure out the mass of the mountain. The volume of the mountain is
+$$V=\frac{1}{3}\pi r^2h=1.68\times10^{10}\text{ m}^3$$
+We can multiply this by the density to get a mass of $4.19\times10^{13}\text{ kg}$. Next, we have to calculate the position of the pendulum on the mountain. The center of mass of a cone is at one-fourth the height of the cone,^[This can be derived with an integral. For a cone scaled to a height of one and radius of one, the area of a slice of the cone at height $y$ is $\pi(1-y)^2$. Then we have the integral $\int_0^1\pi(1-y)^2y\,dy=\pi/12$, and we divide by the volume $\pi/3$ to get a centroid height of $1/4$.] and so the pendulum is at an altitude of $250\text{ m}$, and is three kilometers away from the center of mass. Suppose the pendulum has mass $m$, and let $\mu=Gm$. Then the horizontal force exerted by the mountain is
+$$F_S=\frac{Gm(4.19\times10^{13}\text{ kg})}{(3000\text{ m})^2}=\mu(4.65\times10^6\text{ kg}/\text{m}^2)$$
+Letting $\theta$ be the angle of deflection, we have that the ratio of the horizontal to vertical components of the tension is $\tan\theta$, and therefore the ratio of the mountain's gravity to the Earth's is also $\tan\theta$. Therefore the force from Earth is
+$$F_E=F_s\cot\theta=\mu(8.28\times10^{10}\text{ kg}/\text{m}^2)$$
+We also have that the force from the Earth is equal to $\mu M/R^2$, where $R$ is the radius of the Earth. Thus, we have
+$$M=(8.28\times10^{10}\text{ kg}/\text{m}^2)(6371\text{ km})^2=3.4\times10^{24}\text{ kg}$$
+This is around $57\%$ of the accepted value --- not bad for how simplified the model is.
+
+**Bonus problem**: show that, in this simplified model, the radius of the mountain is irrelevant!
+:::
+
+::::
+
+:::: {#exr-shell-theorem .exercise}
 # Newton's shell theorem
 Suppose we have a thin spherical shell of mass $M$.
 
 1. Show that an object outside the shell experiences the same gravitational force as if the shell were replaced by a point particle of mass $M$ at the center of the shell.
 2. Show that an object anywhere inside the shell experiences no net force.
 
+::::
+
+:::: {#exr-norton-dome .exercise}
+# Norton's dome
+
+::: {.soln}
+What Norton's dome implies (or doesn't imply) about classical mechanics is debated. Norton's conclusion is that classical mechanics is non-deterministic; however, I personally find Mark Wilson's argument in "Determinism and the Mystery of the Missing Physics," that the fundamental difficulty lies in the conflation of multiple different ways of casting classical mechanics into idealized mathematics, to be more persuasive. These issues are somewhat academic and don't have much of an impact on most practical problems if you're inclined to just sweep them under the rug, but it's worth being aware that even the simplest of physical laws can have surprising nuances!
 :::
+
+::::

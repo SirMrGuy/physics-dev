@@ -27,14 +27,14 @@ So with that, let's actually lay out the pieces we need: where things are moving
 
 ::: {#nte-def-space .definition}
 # Space
-A [point]{.kw} can be specified with three numbers $(x,y,z)$, each measured in units of length. The SI base unit of length is the [meter]{.kw}. [Space]{.kw} consists of the set of all points as $x$, $y$, and $z$ vary over the real numbers.
+A [point]{.kw} can be specified with three numbers $(x,y,z)$, each measured in units of length. The SI base unit of length is the [meter]{.kw} (abbreviated as $\text{m}$). [Space]{.kw} consists of the set of all points as $x$, $y$, and $z$ vary over the real numbers.
 :::
 
 These points relate to each other in the way you would expect from Cartesian coordinates, and all the usual rules of geometry apply here.
 
 ::: {#nte-def-time .definition}
 # Time
-[Time]{.kw} is specified with a single real number $t$, measured in units of time. The SI base unit of time is the [second]{.kw}.
+[Time]{.kw} is specified with a single real number $t$, measured in units of time. The SI base unit of time is the [second]{.kw} (abbreviated as $\text{s}$).
 :::
 
 ::: {#nte-rmk-time-def .remark}
@@ -79,14 +79,13 @@ $$a(t)=\frac{dv}{dt}=\frac{d^2x}{dt^2}=x''(t)=\ddot{x}(t)$$
 
 We can keep taking derivatives, for instance with the third derivative almost universally being called [jerk]{.kw},^[The fourth derivative is sometimes called *jounce*, though personally I prefer the semi-joke names of *snap*, *crackle*, and *pop* for derivatives four, five, and six respectively. I’ve never seen those derivatives get used practically anyway (whereas jerk is at least occasionally used), so I think it’s fine to have some fun with them.] but velocity and acceleration are by far the most useful. It’s worth digesting what these mean before we move on: velocity describes how the position changes in a small amount of time, and acceleration describes how the velocity changes in a small amount of time.
 
-:::: {#nte-example-vel-accel-sign .example}
+::: {#nte-example-vel-accel-sign .example}
 Construct a function $x(t)$ such that, at four different times, $v(t)$ and $a(t)$ have every possible pair of signs; that is, $v(t)>0$ and $a(t)>0$ at some time, $v(t)<0$ and $a(t)>0$ at some time, and so on.
 
-::: {.answer}
-An example is $x(t)=\sin t$.
-:::
+---
 
-::: {.soln}
+**Solution.** An example is $x(t)=\sin t$.
+
 Taking derivatives, we have that $v(t)=\cos t$ and $a(t)=-\sin t$. Then we have the following:
 $$\begin{aligned}
 v\left(\frac{\pi}{4}\right)=\frac{\sqrt{2}}{2}>0 & , a\left(\frac{\pi}{4}\right)=-\frac{\sqrt{2}}{2}<0 \\
@@ -97,19 +96,14 @@ v\left(\frac{7\pi}{4}\right)=\frac{\sqrt{2}}{2}>0 & , a\left(\frac{7\pi}{4}\righ
 How do we interpret these? Let positive values of $x$ be to the right. As two examples, when $v>0$ and $a<0$, the particle is moving to the right and slowing down, and when $v<0$ and $a<0$, the particle is moving to the left and speeding up.
 :::
 
-::::
-
 From the definition we can get velocity and acceleration from the position, but of course by the fundamental theorem of calculus we can go in the other direction as well.
 
-:::: {#nte-example-vel-to-pos .example}
+::: {#nte-example-vel-to-pos .example}
 At time $t=0$, a particle is at position $x(0)=0$. Describe its position $x(t)$ if it is moving at a constant velocity $v(t)=v_0$.
 
-::: {.answer}
-$x(t)=v_0t$.
-:::
+---
 
-::: {.soln}
-Because $v=x'$, we know that $x$ must be the integral of $v$ over time. Thus,
+**Solution.** Because $v=x'$, we know that $x$ must be the integral of $v$ over time. Thus,
 $$x(t)=\int v(t)\,dt=\int v_0\,dt=v_0t+C$$
 What should $C$ be? Since we know the position at $t=0$, we can substitute it to get
 $$x(0)=C$$
@@ -117,7 +111,19 @@ so $C$ should be zero. We conclude that $x(t)=v_0t$.
 One thing to observe here is that the $x(0)=0$ is crucial! Otherwise, the velocity only determines $x$ up to a constant, leaving an undetermined $C$.
 :::
 
-::::
+::: {#nte-example-vel-to-pos .example}
+At time $t=0$, a particle is at position $x(0)=0$. Describe its position $x(t)$ if it is moving at a constant velocity $v(t)=v_0$.
+
+---
+
+**Solution.** Because $v=x'$, we know that $x$ must be the integral of $v$ over time. Thus,
+$$x(t)=\int v(t)\,dt=\int v_0\,dt=v_0t+C$$
+What should $C$ be? Since we know the position at $t=0$, we can substitute it to get
+$$x(0)=C$$
+so $C$ should be zero. We conclude that $x(t)=v_0t$.
+One thing to observe here is that the $x(0)=0$ is crucial! Otherwise, the velocity only determines $x$ up to a constant, leaving an undetermined $C$.
+
+:::
 
 ## Units
 
@@ -135,35 +141,25 @@ The fact that both sides of any equation must have dimensions that agree is an i
 
 The SI mentioned in @nte-def-space and @nte-def-time is the International System of Units,^[*Système international d'unités* in French, which is why the S and I are in that order. It's in French because it is coordinated by the International Bureau of Weights and Measures (BIPM --- *Bureau international des poids et mesures*), which was founded back when French was more common than English as a scientific *lingua franca* (also hence the term *lingua franca*).] which defines seven [base quantities]{.kw} and corresponding [base units]{.kw}. We've met two of each, those being length measured in meters and time measured in seconds. The remainder will be introduced as they arise. There are also a set of [SI prefixes]{.kw}, which modify the units: for instance, there are 1000 meters in a *kilo*meter, and 1000 *milli*meters in a meter.^[Full listings of prefixes can be readily found online or in most physics books.] These are standard but not always used; for instance, even though milliseconds are common as a unit, no one ever measures things in kiloseconds despite the fact that it is a valid unit.^[A kilosecond is sixteen minutes and forty seconds, incidentally.]
 
-:::: {#nte-example-area-units .example}
+::: {#nte-example-area-units .example}
 What quantity does a square meter (i.e. $\text{m}^2$) measure? How many square meters are in a square kilometer?
 
-::: {.answer}
-Square meters measure area. $1\text{ km}^2=10^6\text{ m}^2$
-:::
+---
 
-::: {.soln}
-If we consider a rectangle, the area is calculated by multiplying the length and the width. Both of these are measured in meters, so their product should be measured in square meters.
+**Solution.** If we consider a rectangle, the area is calculated by multiplying the length and the width. Both of these are measured in meters, so their product should be measured in square meters.
 
 To convert a square kilometer, we have
 $$1\text{ km}^2\cdot\left(\frac{1000\text{ m}}{1\text{ km}}\right)^2=10^6\text{ m}^2$$
 Be careful about the SI prefix here --- it's easy to instinctively think that a square kilometer is $1000$ square meters due to the kilo- prefix! But we have to cancel out the kilometer unit *twice* due to the square.
 :::
 
-::::
-
-:::: {#nte-example-area-units .example}
+::: {#nte-example-area-units .example}
 What units are velocity measured in?
 
-::: {.answer}
-Velocity is measured in meters per second, or $\text{m}/\text{s}$.
-:::
+---
 
-::: {.soln}
-From either @nte-def-vel-accel-1d or @nte-example-vel-to-pos, we have that velocity can be expressed as a length divided by time. Thus, we divide the corresponding units to get $\text{m}/\text{s}$.
+**Solution.** From either @nte-def-vel-accel-1d or @nte-example-vel-to-pos, we have that velocity can be expressed as a length divided by time. Thus, we divide the corresponding units to get $\text{m}/\text{s}$.
 :::
-
-::::
 
 ::: {#nte-question-accel-jerk-units .question}
 What units are acceleration and jerk measured in?
@@ -175,18 +171,17 @@ So far, we've implicitly been standing still as the point particle moves around.
 $$x\mapsto x-x_0(t)$$
 which reads as "$x$ maps to $x-x_0$." Note that time
 
-:::: {#nte-example-constant-frame .example}
+::: {#nte-example-constant-frame .example}
 Show that if $x_0(t)$ is constant, then $v(t)$ is the same before and after the transformation.
 
-::: {.soln}
-We have the map $x\mapsto x-x_0$ for some constant $x_0$. The velocity is the time derivative of $x$, so we have
+---
+
+**Solution.** We have the map $x\mapsto x-x_0$ for some constant $x_0$. The velocity is the time derivative of $x$, so we have
 
 $$\frac{d}{dt}(x-x_0)=\frac{dx}{dt}=v$$
 
 since the time derivative of $x_0$ is zero by definition.
 :::
-
-::::
 
 This is a change in [reference frame]{.kw}. Note that we haven't changed any of the particles or how they behave, just changed the way we assign numbers to them based on our perspective.
 
@@ -209,21 +204,20 @@ Confirm that these agree with the one-dimensional results when $y(t)=z(t)=0$.
 
 In principle, this is all we need for classical kinematics.^[I've glossed over a lot of details on reference frames; in particular we can rotate our perspective, mixing $x$, $y$, and $z$ together. We'll discuss rotational dynamics in more detail in a later chapter; it's rather too in-depth for now.] The rest is applying these ideas, perhaps best illustrated with an example.
 
-:::: {#nte-example-uniform-circular .example}
+::: {#nte-example-uniform-circular .example}
 # Uniform circular motion
 A particle has position
 $$\mathbf{x}(t)=(r\cos\omega t,r\sin\omega t,0)$$
 Calculate its velocity and acceleration vectors.
 
-::: {.soln}
-We take one time derivative to get
+---
+
+**Solution.** We take one time derivative to get
 $$\mathbf{v}(t)=(-r\omega\sin\omega t,r\omega\cos\omega t,0)$$
 Of note (and you should check this yourself), $\mathbf{x}$ and $\mathbf{v}$ are perpendicular to each other! This makes sense, since the particle is moving in a circle, so $\mathbf{v}$ should point tangentially along the circle's circumference, which is perpendicular to the radius at any point. We can take another derivative to get
 $$\mathbf{a}(t)=(-r\omega^2\cos\omega t,-r\omega^2\sin\omega t,0)=\omega^2\mathbf{x}(t)$$
 This is even more remarkable; the acceleration always points directly opposite to the position vector, which is to say it points *inwards* towards the center of the circle! This is a [centripetal]{.kw}^[Latin for center-seeking.] acceleration.
 :::
-
-::::
 
 ## Exercises
 

@@ -25,9 +25,10 @@
 
 #### Known Issues
 - Lots of issues with custom callouts.
-    - Nested callouts sometimes do not have the correct icon, and instead inherit the icon of the parent callout.
+    - Nested callouts sometimes do not have the correct icon, and instead inherit the icon of the parent callout. (This appears to only occur with the "answer" callout)
     - Callouts crossreferenced from within a different callout have the wrong header color.
     - Nested changelog callouts are spaced weirdly.
+- Compiled files are superfluously in src/qmd, which makes URLs look odd.
 
 ## What's Next?
 
